@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Card — MediVault Patient</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar"><div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div><div class="sidebar-nav"><span class="sidebar-section-label">Overview</span><a href="index.html" class="sidebar-link">⊞ <span class="link-text">Dashboard</span></a><span class="sidebar-section-label">Health</span><a href="appointments.html" class="sidebar-link">📅 <span class="link-text">Appointments</span></a><a href="health-records.html" class="sidebar-link ">📋 <span class="link-text">Health Records</span></a><a href="prescriptions.html" class="sidebar-link ">💊 <span class="link-text">Prescriptions</span></a><a href="consultations.html" class="sidebar-link ">💬 <span class="link-text">Consultations</span></a><a href="reports.html" class="sidebar-link ">📄 <span class="link-text">Lab Reports</span></a><span class="sidebar-section-label">Other</span><a href="notifications.html" class="sidebar-link ">🔔 <span class="link-text">Notifications</span></a><a href="emergency.html" class="sidebar-link active">⚡ <span class="link-text">Emergency Card</span></a></div><div class="sidebar-footer"><a href="profile.html" class="sidebar-user"><div class="sidebar-user-avatar" id="sidebar-avatar">U</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Patient</div></div></a></div></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+<header class="navbar"><button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><span class="navbar-title">Emergency Card</span><div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div></header>
+<main class="main-content">
+  <div class="page-header"><h1>Emergency Card</h1><p>Share this QR code or link in case of emergency — no login required</p></div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card" id="emergency-card" style="border:2px solid var(--color-danger-500)">
+      <div style="text-align:center;padding:var(--space-4) 0;border-bottom:1px solid var(--surface-border);margin-bottom:var(--space-5)">
+        <div style="font-size:2rem;margin-bottom:var(--space-2)">⚡</div>
+        <h2 style="font-size:var(--text-xl);color:var(--color-danger-500)">Emergency Medical Info</h2>
+        <p id="ec-name" style="font-size:var(--text-lg);font-weight:var(--weight-semibold);margin-top:var(--space-2)">Loading…</p>
+      </div>
+      <div class="grid-2" style="gap:var(--space-4)">
+        <div><div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">Blood Group</div><div id="ec-blood" style="font-size:var(--text-xl);font-weight:var(--weight-bold);color:var(--color-danger-500);margin-top:4px">—</div></div>
+        <div><div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">Gender</div><div id="ec-gender" style="font-size:var(--text-lg);font-weight:var(--weight-semibold);margin-top:4px">—</div></div>
+      </div>
+      <div style="margin-top:var(--space-4)"><div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Allergies</div><div id="ec-allergies" style="font-size:var(--text-sm)">—</div></div>
+      <div style="margin-top:var(--space-4)"><div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Chronic Conditions</div><div id="ec-conditions" style="font-size:var(--text-sm)">—</div></div>
+      <div style="margin-top:var(--space-4)"><div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Current Medications</div><div id="ec-meds" style="font-size:var(--text-sm)">—</div></div>
+      <div style="margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--surface-border)"><div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--space-2)">Emergency Contact</div><div id="ec-contact" style="font-size:var(--text-sm)">—</div></div>
+    </div>
+    <div class="card"><div class="card-title" style="margin-bottom:var(--space-4)">Share Emergency Card</div><div id="qr-placeholder" style="width:200px;height:200px;background:var(--surface-elevated);border-radius:var(--radius-md);margin:0 auto var(--space-4);display:flex;align-items:center;justify-content:center;font-size:3rem">📱</div><div class="form-group"><label class="form-label">Shareable Link</label><div style="display:flex;gap:var(--space-2)"><input type="text" class="form-input" id="emergency-link" readonly><button class="btn btn-secondary btn-sm" id="copy-link-btn">Copy</button></div><span class="form-hint">Anyone with this link can view your emergency info without logging in.</span></div></div>
+  </div>
+</main>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/patient/health-records.js"></script>
+</body>
+</html>

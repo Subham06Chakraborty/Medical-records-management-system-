@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments — MediVault Doctor</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link ">⊞ <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Practice</span>
+      <a href="appointments.html" class="sidebar-link active">📅 <span class="link-text">Appointments</span></a>
+      <a href="patients.html" class="sidebar-link ">👥 <span class="link-text">Patients</span></a>
+      <a href="consultations.html" class="sidebar-link ">💬 <span class="link-text">Consultations</span></a>
+      <a href="prescriptions.html" class="sidebar-link ">💊 <span class="link-text">Prescriptions</span></a>
+      <a href="test-requests.html" class="sidebar-link ">🔬 <span class="link-text">Test Requests</span></a>
+      <a href="reports.html" class="sidebar-link ">📄 <span class="link-text">Reports</span></a>
+      <span class="sidebar-section-label">Other</span>
+      <a href="notifications.html" class="sidebar-link ">🔔 <span class="link-text">Notifications</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">D</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Doctor</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Appointments</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header"><h1>Appointments</h1><p>Manage patient appointment requests and your schedule</p></div>
+    <div class="tabs"><button class="tab-btn active" data-tab="tab-pending">Pending Requests</button><button class="tab-btn" data-tab="tab-today">Today</button><button class="tab-btn" data-tab="tab-upcoming">Upcoming</button><button class="tab-btn" data-tab="tab-completed">Completed</button></div>
+    <div id="tab-pending" class="tab-panel active"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Actions</th></tr></thead><tbody id="pending-tbody"></tbody></table></div></div>
+    <div id="tab-today" class="tab-panel"><div class="table-wrap"><table><thead><tr><th>Time</th><th>Patient</th><th>Status</th><th>Actions</th></tr></thead><tbody id="today-tbody"></tbody></table></div></div>
+    <div id="tab-upcoming" class="tab-panel"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="upcoming-tbody"></tbody></table></div></div>
+    <div id="tab-completed" class="tab-panel"><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date</th><th>Actions</th></tr></thead><tbody id="completed-tbody"></tbody></table></div></div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/doctor/appointments.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Helpers ────────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    function hasRole(role) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    function isPatient() { return hasRole('patient'); }
+    function isDoctor()  { return hasRole('doctor');  }
+
+    // ─── Users ──────────────────────────────────────────────────
+    // Stores role + basic info for every registered user
+    match /users/{uid} {
+      allow read:  if isSignedIn() && (isOwner(uid) || isDoctor());
+      allow create: if isSignedIn() && isOwner(uid);
+      allow update: if isSignedIn() && isOwner(uid);
+      allow delete: if false; // never allow user deletion via client
+    }
+
+    // ─── Patients ───────────────────────────────────────────────
+    match /patients/{uid} {
+      allow read:   if isSignedIn() && (isOwner(uid) || isDoctor());
+      allow write:  if isSignedIn() && isOwner(uid);
+    }
+
+    // ─── Doctors ────────────────────────────────────────────────
+    match /doctors/{uid} {
+      allow read:   if isSignedIn(); // patients can read doctor profiles to book
+      allow write:  if isSignedIn() && isOwner(uid);
+    }
+
+    // ─── Appointments ───────────────────────────────────────────
+    match /appointments/{appointmentId} {
+      allow read:   if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow create: if isPatient();
+      allow update: if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow delete: if false;
+    }
+
+    // ─── Consultations ──────────────────────────────────────────
+    match /consultations/{consultationId} {
+      allow read:   if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow create: if isDoctor();
+      allow update: if isDoctor() &&
+                       resource.data.doctorId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ─── Prescriptions ──────────────────────────────────────────
+    match /prescriptions/{prescriptionId} {
+      allow read:   if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow create: if isDoctor();
+      allow update: if isDoctor() &&
+                       resource.data.doctorId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ─── Lab Requests ───────────────────────────────────────────
+    match /labRequests/{requestId} {
+      allow read:   if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow create: if isDoctor();
+      allow update: if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow delete: if false;
+    }
+
+    // ─── Lab Reports ────────────────────────────────────────────
+    match /labReports/{reportId} {
+      allow read:   if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow create: if isDoctor();
+      allow update: if isDoctor() &&
+                       resource.data.doctorId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ─── Notifications ──────────────────────────────────────────
+    match /notifications/{notifId} {
+      allow read:   if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // ─── Consent Records ────────────────────────────────────────
+    match /consentRecords/{consentId} {
+      allow read:   if isSignedIn() &&
+                       (resource.data.patientId == request.auth.uid ||
+                        resource.data.doctorId  == request.auth.uid);
+      allow create: if isPatient();
+      allow update: if isPatient() &&
+                       resource.data.patientId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ─── Emergency Cards (public read by token) ──────────────────
+    match /emergencyCards/{token} {
+      allow read:  if true; // publicly readable via emergency token
+      allow write: if isPatient() &&
+                      resource == null || resource.data.patientId == request.auth.uid;
+    }
+  }
+}

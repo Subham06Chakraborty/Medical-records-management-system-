@@ -1,3 +1,0 @@
-# uploads/
-# This directory stores files uploaded through MediVault (lab reports, diagnostic images).
-# Tracked by Git via this .gitkeep file; actual uploaded files are excluded via .gitignore.

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — MediVault Patient</title>
+  <meta name="description" content="Your MediVault patient dashboard — view appointments, prescriptions, and health stats at a glance.">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+
+  <!-- ════ SIDEBAR ════ -->
+  <nav class="sidebar" id="app-sidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">M</div>
+      <span class="sidebar-brand">MediVault</span>
+    </div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html"          class="sidebar-link active" id="nav-dashboard"><span class="link-icon">⊞</span><span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Health</span>
+      <a href="appointments.html"   class="sidebar-link" id="nav-appointments"><span class="link-icon">📅</span><span class="link-text">Appointments</span></a>
+      <a href="health-records.html" class="sidebar-link"><span class="link-icon">📋</span><span class="link-text">Health Records</span></a>
+      <a href="prescriptions.html"  class="sidebar-link"><span class="link-icon">💊</span><span class="link-text">Prescriptions</span></a>
+      <a href="consultations.html"  class="sidebar-link"><span class="link-icon">💬</span><span class="link-text">Consultations</span></a>
+      <a href="reports.html"        class="sidebar-link"><span class="link-icon">📄</span><span class="link-text">Lab Reports</span></a>
+      <span class="sidebar-section-label">Other</span>
+      <a href="notifications.html"  class="sidebar-link"><span class="link-icon">🔔</span><span class="link-text">Notifications</span><span class="badge badge-danger" id="notif-badge" style="display:none"></span></a>
+      <a href="emergency.html"      class="sidebar-link"><span class="link-icon">⚡</span><span class="link-text">Emergency Card</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebar-username">Loading…</div>
+          <div class="sidebar-user-role">Patient</div>
+        </div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ════ NAVBAR ════ -->
+  <header class="navbar" role="banner">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <span class="navbar-title" id="page-greeting">Good morning 👋</span>
+    <div class="navbar-actions">
+      <a href="notifications.html" class="btn btn-icon btn-ghost" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+      </a>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- ════ MAIN CONTENT ════ -->
+  <main class="main-content" id="main-content" role="main">
+
+    <div class="page-header">
+      <h1 id="dash-title">Patient Dashboard</h1>
+      <p id="dash-subtitle">Here's your health summary</p>
+    </div>
+
+    <!-- ── Stat Cards ── -->
+    <div class="grid-stats" id="stats-grid">
+      <!-- Skeleton -->
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+    </div>
+
+    <!-- ── Two-column layout ── -->
+    <div class="grid-2" style="align-items:start">
+
+      <!-- Upcoming Appointments -->
+      <div class="card section">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Upcoming Appointments</div>
+            <div class="card-subtitle">Your next scheduled visits</div>
+          </div>
+          <a href="appointments.html" class="btn btn-ghost btn-sm">View all</a>
+        </div>
+        <div class="card-body" id="upcoming-appointments">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text" style="width:80%"></div>
+          <div class="skeleton skeleton-text" style="width:60%"></div>
+        </div>
+      </div>
+
+      <!-- Recent Prescriptions -->
+      <div class="card section">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Prescriptions</div>
+            <div class="card-subtitle">Latest medications from your doctors</div>
+          </div>
+          <a href="prescriptions.html" class="btn btn-ghost btn-sm">View all</a>
+        </div>
+        <div class="card-body" id="recent-prescriptions">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text" style="width:80%"></div>
+        </div>
+      </div>
+
+      <!-- Recent Notifications -->
+      <div class="card section">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Notifications</div>
+          </div>
+          <a href="notifications.html" class="btn btn-ghost btn-sm">See all</a>
+        </div>
+        <div id="recent-notifications">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text" style="width:70%"></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card section">
+        <div class="card-header">
+          <div class="card-title">Quick Actions</div>
+        </div>
+        <div class="flex-col">
+          <a href="appointments.html" class="btn btn-primary">📅 Book Appointment</a>
+          <a href="reports.html"      class="btn btn-secondary">📄 View Lab Reports</a>
+          <a href="emergency.html"    class="btn btn-secondary">⚡ Emergency Card</a>
+          <a href="profile.html"      class="btn btn-secondary">👤 Update Profile</a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module" src="../js/patient/dashboard.js"></script>
+</body>
+</html>

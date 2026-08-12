@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — MediVault</title>
+  <meta name="description" content="Manage your personal profile and medical information on MediVault.">
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="app-sidebar"><div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div><div class="sidebar-nav"><span class="sidebar-section-label">Overview</span><a href="index.html" class="sidebar-link">⊞ <span class="link-text">Dashboard</span></a><span class="sidebar-section-label">Health</span><a href="appointments.html" class="sidebar-link">📅 <span class="link-text">Appointments</span></a><a href="health-records.html" class="sidebar-link">📋 <span class="link-text">Health Records</span></a><a href="prescriptions.html" class="sidebar-link">💊 <span class="link-text">Prescriptions</span></a><a href="consultations.html" class="sidebar-link">💬 <span class="link-text">Consultations</span></a><a href="reports.html" class="sidebar-link">📄 <span class="link-text">Lab Reports</span></a><span class="sidebar-section-label">Other</span><a href="notifications.html" class="sidebar-link">🔔 <span class="link-text">Notifications</span></a><a href="emergency.html" class="sidebar-link">⚡ <span class="link-text">Emergency Card</span></a></div><div class="sidebar-footer"><a href="profile.html" class="sidebar-user active"><div class="sidebar-user-avatar" id="sidebar-avatar">U</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Patient</div></div></a></div></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar"><button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><span class="navbar-title">My Profile</span><div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div></header>
+
+  <!-- MAIN -->
+  <main class="main-content" id="main-content">
+    <div class="page-header">
+      <h1>My Profile</h1>
+      <p>Manage your personal and medical information</p>
+    </div>
+
+    <div class="grid-2" style="align-items:start">
+
+      <!-- Left: Avatar + basic info -->
+      <div class="card">
+        <div style="text-align:center;padding:var(--space-6) 0">
+          <div class="avatar avatar-2xl" id="profile-avatar" style="margin:0 auto var(--space-4)">U</div>
+          <h3 id="profile-name">Loading…</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted)" id="profile-email"></p>
+          <div style="margin-top:var(--space-4)">
+            <label class="btn btn-secondary btn-sm" for="photo-upload" style="cursor:pointer">
+              📷 Change Photo
+              <input type="file" id="photo-upload" accept="image/*" style="display:none">
+            </label>
+          </div>
+          <div class="progress" style="margin-top:var(--space-5)">
+            <div class="progress-bar" id="profile-progress" style="width:0%"></div>
+          </div>
+          <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-2)" id="profile-progress-label">Profile 0% complete</p>
+        </div>
+      </div>
+
+      <!-- Right: Forms -->
+      <div class="flex-col">
+
+        <!-- Personal Info -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Personal Information</div>
+            <button class="btn btn-primary btn-sm" id="save-profile-btn">Save Changes</button>
+          </div>
+          <form id="profile-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label required" for="pf-first">First Name</label><input type="text" id="pf-first" name="firstName" class="form-input" required></div>
+              <div class="form-group"><label class="form-label required" for="pf-last">Last Name</label><input type="text" id="pf-last" name="lastName" class="form-input" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="pf-dob">Date of Birth</label><input type="date" id="pf-dob" name="dateOfBirth" class="form-input"></div>
+              <div class="form-group"><label class="form-label" for="pf-gender">Gender</label><select id="pf-gender" name="gender" class="form-select"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="pf-phone">Phone</label><input type="tel" id="pf-phone" name="phone" class="form-input"></div>
+              <div class="form-group"><label class="form-label" for="pf-pincode">Pincode</label><input type="text" id="pf-pincode" name="pincode" class="form-input" maxlength="6"></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="pf-address">Address</label><textarea id="pf-address" name="address" class="form-textarea" rows="2"></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="pf-city">City</label><input type="text" id="pf-city" name="city" class="form-input"></div>
+              <div class="form-group"><label class="form-label" for="pf-state">State</label><input type="text" id="pf-state" name="state" class="form-input"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Medical Info -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Medical Information</div>
+            <button class="btn btn-primary btn-sm" id="save-medical-btn">Save</button>
+          </div>
+          <form id="medical-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="med-blood">Blood Group</label>
+              <select id="med-blood" name="bloodGroup" class="form-select">
+                <option value="">Unknown</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="med-allergies">Allergies</label><textarea id="med-allergies" name="allergies" class="form-textarea" rows="2" placeholder="e.g. Penicillin, Peanuts"></textarea></div>
+            <div class="form-group"><label class="form-label" for="med-conditions">Chronic Conditions</label><textarea id="med-conditions" name="chronicConditions" class="form-textarea" rows="2" placeholder="e.g. Diabetes, Hypertension"></textarea></div>
+            <div class="form-group"><label class="form-label" for="med-meds">Current Medications</label><textarea id="med-meds" name="currentMedications" class="form-textarea" rows="2" placeholder="e.g. Metformin 500mg"></textarea></div>
+          </form>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Emergency Contact</div>
+            <button class="btn btn-primary btn-sm" id="save-emergency-btn">Save</button>
+          </div>
+          <form id="emergency-form" novalidate>
+            <div class="form-group"><label class="form-label" for="ec-name">Contact Name</label><input type="text" id="ec-name" name="name" class="form-input" placeholder="Full name"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="ec-relation">Relation</label><input type="text" id="ec-relation" name="relation" class="form-input" placeholder="e.g. Spouse"></div>
+              <div class="form-group"><label class="form-label" for="ec-phone">Phone</label><input type="tel" id="ec-phone" name="phone" class="form-input" placeholder="10-digit number"></div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/patient/profile.js"></script>
+</body>
+</html>
