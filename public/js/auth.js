@@ -44,7 +44,7 @@ import { showToast } from './toast.js';
  * @param {object} data - { email, password, firstName, lastName, phone }
  * @returns {Promise<import('firebase/auth').User>}
  */
-export async function registerPatient({ email, password, firstName, lastName, phone }) {
+export async function registerPatient({firstName, lastName, email, phone, password, dateOfBirth, gender, city, state, pincode}) {
   const credential = await createUserWithEmailAndPassword(auth, email, password);
   const user = credential.user;
 
@@ -75,26 +75,25 @@ export async function registerPatient({ email, password, firstName, lastName, ph
     profile: {
       firstName,
       lastName,
-      dateOfBirth:  '',
-      gender:       '',
+      dateOfBirth:  dateOfBirth,
+      gender:       gender,
       phone,
-      address:      '',
-      city:         '',
-      state:        '',
-      pincode:      '',
+      city:         city,
+      state:        state,
+      pincode:      pincode,
       profilePhoto: '',
     },
-    medicalInfo: {
-      bloodGroup:         '',
-      allergies:          [],
-      chronicConditions:  [],
-      currentMedications: [],
-    },
-    emergencyContact: {
-      name:         '',
-      relation:     '',
-      phone:        '',
-    },
+    // medicalInfo: {
+    //   bloodGroup:         '',
+    //   allergies:          [],
+    //   chronicConditions:  [],
+    //   currentMedications: [],
+    // },
+    // emergencyContact: {
+    //   name:         '',
+    //   relation:     '',
+    //   phone:        '',
+    // },
     emergencyToken:          crypto.randomUUID(),
     notificationPreferences: {
       appointments:  true,

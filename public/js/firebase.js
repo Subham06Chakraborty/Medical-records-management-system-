@@ -25,6 +25,8 @@ const firebaseConfig = {
   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
   appId:             "YOUR_APP_ID",
 };
+
+
 // ────────────────────────────────────────────────────────────
 
 const app     = initializeApp(firebaseConfig);
