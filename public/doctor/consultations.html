@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultations — MediVault Doctor</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link ">⊞ <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Practice</span>
+      <a href="appointments.html" class="sidebar-link ">📅 <span class="link-text">Appointments</span></a>
+      <a href="patients.html" class="sidebar-link ">👥 <span class="link-text">Patients</span></a>
+      <a href="consultations.html" class="sidebar-link active">💬 <span class="link-text">Consultations</span></a>
+      <a href="prescriptions.html" class="sidebar-link ">💊 <span class="link-text">Prescriptions</span></a>
+      <a href="test-requests.html" class="sidebar-link ">🔬 <span class="link-text">Test Requests</span></a>
+      <a href="reports.html" class="sidebar-link ">📄 <span class="link-text">Reports</span></a>
+      <span class="sidebar-section-label">Other</span>
+      <a href="notifications.html" class="sidebar-link ">🔔 <span class="link-text">Notifications</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">D</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Doctor</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Consultations</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header flex-between"><div><h1>Consultations</h1><p>Create and manage consultation notes for your patients</p></div><button class="btn btn-primary" id="new-consult-btn">+ New Consultation</button></div>
+    <div id="consultations-list"></div>
+  </main>
+  <div class="modal-backdrop" id="consult-modal"><div class="modal modal-lg" role="dialog"><div class="modal-header"><span class="modal-title" id="consult-modal-title">New Consultation</span><button class="modal-close" data-close-modal="consult-modal">✕</button></div><div class="modal-body"><form id="consult-form" novalidate><div class="form-group"><label class="form-label required" for="c-patient">Patient ID</label><input type="text" id="c-patient" name="patientId" class="form-input" placeholder="Patient UID" required></div><div class="form-group"><label class="form-label required" for="c-diag">Diagnosis</label><input type="text" id="c-diag" name="diagnosis" class="form-input" required></div><div class="form-group"><label class="form-label" for="c-treat">Treatment Plan</label><textarea id="c-treat" name="treatment" class="form-textarea" rows="3"></textarea></div><div class="form-group"><label class="form-label" for="c-notes">Doctor Notes</label><textarea id="c-notes" name="notes" class="form-textarea" rows="4"></textarea></div><div class="form-group"><label class="form-label" for="c-status">Status</label><select id="c-status" name="status" class="form-select"><option value="draft">Draft</option><option value="finalized">Finalized</option></select></div></form></div><div class="modal-footer"><button class="btn btn-secondary" data-close-modal="consult-modal">Cancel</button><button class="btn btn-primary" id="save-consult-btn">Save Consultation</button></div></div></div>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/doctor/consultations.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — MediVault Doctor</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link ">⊞ <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Practice</span>
+      <a href="appointments.html" class="sidebar-link ">📅 <span class="link-text">Appointments</span></a>
+      <a href="patients.html" class="sidebar-link ">👥 <span class="link-text">Patients</span></a>
+      <a href="consultations.html" class="sidebar-link ">💬 <span class="link-text">Consultations</span></a>
+      <a href="prescriptions.html" class="sidebar-link ">💊 <span class="link-text">Prescriptions</span></a>
+      <a href="test-requests.html" class="sidebar-link ">🔬 <span class="link-text">Test Requests</span></a>
+      <a href="reports.html" class="sidebar-link ">📄 <span class="link-text">Reports</span></a>
+      <span class="sidebar-section-label">Other</span>
+      <a href="notifications.html" class="sidebar-link ">🔔 <span class="link-text">Notifications</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">D</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Doctor</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">My Profile</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header"><h1>My Profile</h1><p>Manage your professional and personal information</p></div>
+    <div class="grid-2" style="align-items:start">
+      <div class="card" style="text-align:center;padding:var(--space-6) 0">
+        <div class="avatar avatar-2xl" id="profile-avatar" style="margin:0 auto var(--space-4)">D</div>
+        <h3 id="profile-name">Loading…</h3>
+        <p style="font-size:var(--text-sm);color:var(--text-muted)" id="profile-spec"></p>
+        <label class="btn btn-secondary btn-sm" for="photo-upload" style="cursor:pointer;margin-top:var(--space-4)">📷 Change Photo<input type="file" id="photo-upload" accept="image/*" style="display:none"></label>
+      </div>
+      <div class="flex-col">
+        <div class="card"><div class="card-header"><div class="card-title">Personal Information</div><button class="btn btn-primary btn-sm" id="save-profile-btn">Save</button></div><form id="profile-form"><div class="form-row"><div class="form-group"><label class="form-label" for="pf-first">First Name</label><input type="text" id="pf-first" name="firstName" class="form-input"></div><div class="form-group"><label class="form-label" for="pf-last">Last Name</label><input type="text" id="pf-last" name="lastName" class="form-input"></div></div><div class="form-group"><label class="form-label" for="pf-phone">Phone</label><input type="tel" id="pf-phone" name="phone" class="form-input"></div><div class="form-group"><label class="form-label" for="pf-bio">Bio</label><textarea id="pf-bio" name="bio" class="form-textarea" rows="3" placeholder="Brief professional bio"></textarea></div></form></div>
+        <div class="card"><div class="card-header"><div class="card-title">Professional Details</div><button class="btn btn-primary btn-sm" id="save-professional-btn">Save</button></div><form id="professional-form"><div class="form-row"><div class="form-group"><label class="form-label" for="pr-spec">Specialization</label><input type="text" id="pr-spec" name="specialization" class="form-input"></div><div class="form-group"><label class="form-label" for="pr-exp">Experience (years)</label><input type="number" id="pr-exp" name="experience" class="form-input" min="0"></div></div><div class="form-row"><div class="form-group"><label class="form-label" for="pr-fee">Consultation Fee (₹)</label><input type="number" id="pr-fee" name="consultationFee" class="form-input" min="0"></div><div class="form-group"><label class="form-label" for="pr-reg">Reg. Number</label><input type="text" id="pr-reg" name="registrationNumber" class="form-input" readonly></div></div><div class="form-group"><label class="form-label" for="pr-hospital">Hospital / Clinic</label><input type="text" id="pr-hospital" name="hospital" class="form-input"></div><div class="form-group"><label class="form-label" for="pr-addr">Clinic Address</label><textarea id="pr-addr" name="clinicAddress" class="form-textarea" rows="2"></textarea></div></form></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/doctor/profile.js"></script>
+</body>
+</html>

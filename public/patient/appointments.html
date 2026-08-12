@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments — MediVault Patient</title>
+  <meta name="description" content="Book and manage your medical appointments on MediVault.">
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar"><div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div><div class="sidebar-nav"><span class="sidebar-section-label">Overview</span><a href="index.html" class="sidebar-link">⊞ <span class="link-text">Dashboard</span></a><span class="sidebar-section-label">Health</span><a href="appointments.html" class="sidebar-link active">📅 <span class="link-text">Appointments</span></a><a href="health-records.html" class="sidebar-link">📋 <span class="link-text">Health Records</span></a><a href="prescriptions.html" class="sidebar-link">💊 <span class="link-text">Prescriptions</span></a><a href="consultations.html" class="sidebar-link">💬 <span class="link-text">Consultations</span></a><a href="reports.html" class="sidebar-link">📄 <span class="link-text">Lab Reports</span></a><span class="sidebar-section-label">Other</span><a href="notifications.html" class="sidebar-link">🔔 <span class="link-text">Notifications</span></a><a href="emergency.html" class="sidebar-link">⚡ <span class="link-text">Emergency Card</span></a></div><div class="sidebar-footer"><a href="profile.html" class="sidebar-user"><div class="sidebar-user-avatar" id="sidebar-avatar">U</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Patient</div></div></a></div></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar"><button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><span class="navbar-title">Appointments</span><div class="navbar-actions"><button class="btn btn-primary btn-sm" id="book-btn">+ Book Appointment</button><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div></header>
+  <main class="main-content">
+    <div class="page-header"><h1>My Appointments</h1><p>Book, manage, and track your appointments with doctors</p></div>
+    <div class="tabs"><button class="tab-btn active" data-tab="tab-upcoming">Upcoming</button><button class="tab-btn" data-tab="tab-past">Past</button><button class="tab-btn" data-tab="tab-cancelled">Cancelled</button></div>
+    <div id="tab-upcoming" class="tab-panel active"><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="upcoming-tbody"></tbody></table></div></div>
+    <div id="tab-past" class="tab-panel"><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="past-tbody"></tbody></table></div></div>
+    <div id="tab-cancelled" class="tab-panel"><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Date</th><th>Reason</th></tr></thead><tbody id="cancelled-tbody"></tbody></table></div></div>
+  </main>
+</div>
+
+<!-- Book Appointment Modal -->
+<div class="modal-backdrop" id="book-modal">
+  <div class="modal modal-lg" role="dialog">
+    <div class="modal-header"><span class="modal-title">Book an Appointment</span><button class="modal-close" data-close-modal="book-modal">✕</button></div>
+    <div class="modal-body">
+      <form id="book-form" novalidate>
+        <div class="form-group"><label class="form-label required">Search Doctor</label><div class="search-bar"><svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="doctor-search" placeholder="Search by name or specialization…"></div></div>
+        <div id="doctor-results" style="margin-bottom:var(--space-4);max-height:200px;overflow-y:auto"></div>
+        <input type="hidden" id="selected-doctor-id" name="doctorId">
+        <div id="selected-doctor-info" style="display:none" class="card" style="padding:var(--space-3)"></div>
+        <div class="form-row" style="margin-top:var(--space-4)">
+          <div class="form-group"><label class="form-label required" for="appt-date">Preferred Date</label><input type="date" id="appt-date" name="date" class="form-input" required></div>
+          <div class="form-group"><label class="form-label required" for="appt-time">Preferred Time</label><input type="time" id="appt-time" name="time" class="form-input" required></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="appt-reason">Reason for Visit</label><textarea id="appt-reason" name="reason" class="form-textarea" rows="3" placeholder="Briefly describe your symptoms or reason for visit…"></textarea></div>
+      </form>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-close-modal="book-modal">Cancel</button><button class="btn btn-primary" id="confirm-book-btn">Confirm Booking</button></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script type="module" src="../js/patient/appointments.js"></script>
+</body>
+</html>

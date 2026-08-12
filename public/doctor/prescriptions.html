@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prescriptions — MediVault Doctor</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link ">⊞ <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Practice</span>
+      <a href="appointments.html" class="sidebar-link ">📅 <span class="link-text">Appointments</span></a>
+      <a href="patients.html" class="sidebar-link ">👥 <span class="link-text">Patients</span></a>
+      <a href="consultations.html" class="sidebar-link ">💬 <span class="link-text">Consultations</span></a>
+      <a href="prescriptions.html" class="sidebar-link active">💊 <span class="link-text">Prescriptions</span></a>
+      <a href="test-requests.html" class="sidebar-link ">🔬 <span class="link-text">Test Requests</span></a>
+      <a href="reports.html" class="sidebar-link ">📄 <span class="link-text">Reports</span></a>
+      <span class="sidebar-section-label">Other</span>
+      <a href="notifications.html" class="sidebar-link ">🔔 <span class="link-text">Notifications</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">D</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Doctor</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Prescriptions</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header flex-between"><div><h1>Prescriptions</h1><p>Issue and manage patient prescriptions</p></div><button class="btn btn-primary" id="new-rx-btn">+ New Prescription</button></div>
+    <div id="prescriptions-list"></div>
+  </main>
+  <div class="modal-backdrop" id="rx-modal"><div class="modal modal-lg" role="dialog"><div class="modal-header"><span class="modal-title">Issue Prescription</span><button class="modal-close" data-close-modal="rx-modal">✕</button></div><div class="modal-body"><form id="rx-form" novalidate><div class="form-group"><label class="form-label required" for="rx-patient">Patient ID</label><input type="text" id="rx-patient" name="patientId" class="form-input" required></div><div class="form-group"><label class="form-label required" for="rx-diag">Diagnosis</label><input type="text" id="rx-diag" name="diagnosis" class="form-input" required></div><div id="medicines-list"><div class="medicine-entry card" style="margin-bottom:var(--space-3)"><div class="form-row"><div class="form-group"><label class="form-label">Medicine Name</label><input type="text" name="med-name-0" class="form-input" placeholder="e.g. Paracetamol"></div><div class="form-group"><label class="form-label">Dosage</label><input type="text" name="med-dose-0" class="form-input" placeholder="e.g. 500mg"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Frequency</label><input type="text" name="med-freq-0" class="form-input" placeholder="e.g. Twice daily"></div><div class="form-group"><label class="form-label">Duration</label><input type="text" name="med-dur-0" class="form-input" placeholder="e.g. 5 days"></div></div><div class="form-group"><label class="form-label">Instructions</label><input type="text" name="med-instr-0" class="form-input" placeholder="e.g. After meals"></div></div></div><button type="button" class="btn btn-ghost btn-sm" id="add-medicine-btn">+ Add Medicine</button><div class="form-group" style="margin-top:var(--space-4)"><label class="form-label" for="rx-notes">Notes</label><textarea id="rx-notes" name="notes" class="form-textarea" rows="3"></textarea></div></form></div><div class="modal-footer"><button class="btn btn-secondary" data-close-modal="rx-modal">Cancel</button><button class="btn btn-primary" id="save-rx-btn">Issue Prescription</button></div></div></div>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/doctor/prescriptions.js"></script>
+</body>
+</html>
