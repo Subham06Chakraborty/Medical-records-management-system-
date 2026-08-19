@@ -2,7 +2,7 @@
  * doctor/consultations.js — Consultation Notes Management
  */
 import { initRouteGuard } from '../router.js';
-import { queryCollection, createDoc, updateDocument } from '../api.js';
+import { queryCollection, createDoc, updateDocument, fetchDoc } from '../api.js';
 import { formatDate, statusBadge, initSidebar, updateSidebarUser, renderEmptyState } from '../ui.js';
 import { toast } from '../toast.js';
 import { logout } from '../auth.js';
@@ -48,7 +48,7 @@ async function loadConsultations() {
         ${c.notes ? `<div><span style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase">Notes</span><p style="font-size:var(--text-sm);margin-top:4px">${c.notes}</p></div>` : ''}
       </div>
     `).join('');
-  } catch (err) { container.innerHTML = `<p style="color:var(--text-muted)">Could not load consultations.</p>`; }
+  } catch (err) { container.innerHTML = `<p style="color:var(--text-muted)">Could not load consultations.</p>`; console.log(err); }
 }
 
 window.editConsultation = (id, data) => {
@@ -65,30 +65,139 @@ window.editConsultation = (id, data) => {
 
 async function saveConsultation() {
   const form = document.getElementById('consult-form');
-  const data = {
-    patientId:  form.patientId.value.trim(),
-    diagnosis:  form.diagnosis.value.trim(),
-    treatment:  form.treatment.value.trim(),
-    notes:      form.notes.value.trim(),
-    status:     form.status.value,
-    doctorId:   currentUser.uid,
-    doctorName: `${userData.firstName} ${userData.lastName}`,
-  };
-  if (!data.patientId || !data.diagnosis) return toast.warning('Required fields', 'Patient ID and diagnosis are required.');
+
+  const patient_UserId = form.patientId.value.trim().toUpperCase();
+  const diagnosis = form.diagnosis.value.trim();
+  const treatment = form.treatment.value.trim();
+  const notes = form.notes.value.trim();
+  const status = form.status.value;
+
+  if (!patient_UserId || !diagnosis) {
+    return toast.warning(
+      'Required fields',
+      'Patient ID and diagnosis are required.'
+    );
+  }
+
   const btn = document.getElementById('save-consult-btn');
   btn.disabled = true;
+
   try {
-    if (editingId) {
-      await updateDocument('consultations', editingId, data);
-      toast.success('Consultation updated');
-    } else {
-      await createDoc('consultations', data);
-      toast.success('Consultation saved');
+
+    // ------------------------------------------
+    // Find patient using human-readable Patient ID
+    // ------------------------------------------
+
+    const patients = await queryCollection('patients', {
+      filters: [
+        {
+          field: 'patient_UserId',
+          op: '==',
+          value: patient_UserId
+        }
+      ],
+      limitCount: 1
+    });
+
+    if (!patients.length) {
+      toast.error(
+        'Patient not found',
+        `No patient found with ID ${patient_UserId}.`
+      );
+
+      btn.disabled = false;
+      return;
     }
+
+    const patient = patients[0];
+
+    // Firebase UID
+    const patientUid = patient.uid || patient.id;
+
+    // Patient name
+    const patientName =
+      `${patient.profile?.firstName || ''} ${patient.profile?.lastName || ''}`.trim();
+
+
+    // ------------------------------------------
+    // Consultation data
+    // ------------------------------------------
+
+    const data = {
+
+      // Human-readable ID
+      patient_UserId: patient_UserId,
+
+      // Internal Firebase UID
+      patientUid: patientUid,
+
+      // Patient name
+      patientName: patientName,
+
+      // Doctor information
+      doctorId: currentUser.uid,
+
+      doctorName:
+        `${userData.firstName} ${userData.lastName}`,
+
+      // Consultation information
+      diagnosis,
+      treatment,
+      notes,
+      status
+    };
+
+
+    // ------------------------------------------
+    // Save / update
+    // ------------------------------------------
+
+    if (editingId) {
+
+      await updateDocument(
+        'consultations',
+        editingId,
+        data
+      );
+
+      toast.success(
+        'Consultation updated'
+      );
+
+    } else {
+
+      await createDoc(
+        'consultations',
+        data
+      );
+
+      toast.success(
+        'Consultation saved'
+      );
+    }
+
+
     closeModal('consult-modal');
+
     await loadConsultations();
-  } catch (err) { toast.error('Error', err.message); }
-  finally { btn.disabled = false; }
+
+  } catch (err) {
+
+    console.error(
+      'Save consultation error:',
+      err
+    );
+
+    toast.error(
+      'Error',
+      err.message
+    );
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
 }
 
 init();

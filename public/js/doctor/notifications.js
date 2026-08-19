@@ -40,7 +40,7 @@ async function loadNotifications() {
         </div>
       </div>
     `).join('');
-  } catch { container.innerHTML = `<p style="color:var(--text-muted);padding:var(--space-4)">Could not load notifications.</p>`; }
+  } catch { container.innerHTML = `<p style="color:var(--text-muted);padding:var(--space-4)">Could not load notifications.</p>`; console.log(err); }
 }
 
 window.markRead = async (id) => {
@@ -53,7 +53,7 @@ async function markAllRead() {
     await Promise.all(unread.map(n => updateDocument('notifications', n.id, { isRead: true })));
     document.querySelectorAll('.notif-item.unread').forEach(el => { el.classList.remove('unread'); el.querySelector('.badge-primary')?.remove(); });
     toast.success('All read');
-  } catch (err) { toast.error('Error', err.message); }
+  } catch (err) { toast.error('Error', err.message); console.log(err); }
 }
 
 init();

@@ -48,6 +48,7 @@ async function loadAll() {
     renderCompleted(completedTbody, completed);
   } catch (err) {
     pendingTbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Could not load appointments.</td></tr>`;
+    console.log(err);
   }
 }
 
@@ -117,7 +118,7 @@ window.respondAppointment = async (id, status) => {
     const appts = await queryCollection('appointments', { filters: [{ field: 'doctorId', op: '==', value: '' }], limitCount: 1 });
     toast.success('Done', `Appointment ${status}.`);
     await loadAll();
-  } catch (err) { toast.error('Error', err.message); }
+  } catch (err) { toast.error('Error', err.message); console.log(err); }
 };
 
 window.completeAppointment = async (id) => {

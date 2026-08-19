@@ -67,7 +67,7 @@ async function loadRequests() {
     `).join('');
 
     container.innerHTML = (pendingHTML || '') + (uploadedHTML || '');
-  } catch (err) { container.innerHTML = `<p style="color:var(--text-muted)">Could not load reports.</p>`; }
+  } catch (err) { container.innerHTML = `<p style="color:var(--text-muted)">Could not load reports.</p>`; console.log(err); }
 }
 
 window.openUpload = (requestId, patientId, testName, patientName) => {

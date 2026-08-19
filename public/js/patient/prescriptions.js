@@ -46,23 +46,81 @@ async function loadPrescriptions() {
 
   try {
 
-    const prescriptions = await queryCollection('prescriptions', {
+    // =====================================================
+    // 1. Get prescriptions using the current Firebase UID
+    // =====================================================
+
+    const patientUid = currentUser.uid;
+
+    // New digital prescriptions use patientUid
+    const digitalPrescriptions = await queryCollection('prescriptions', {
       filters: [
         {
-          field: 'patientId',
+          field: 'patientUid',
           op: '==',
-          value: currentUser.uid
+          value: patientUid
         }
       ],
       orderField: 'createdAt',
       orderDir: 'desc',
-      limitCount: 100,
+      limitCount: 100
     });
 
 
-    // ------------------------------------------
-    // No prescriptions
-    // ------------------------------------------
+    // =====================================================
+    // 2. Get old uploaded prescriptions
+    //    Old records use patientId
+    // =====================================================
+
+    const uploadedPrescriptions = await queryCollection('prescriptions', {
+      filters: [
+        {
+          field: 'patientId',
+          op: '==',
+          value: patientUid
+        }
+      ],
+      orderField: 'createdAt',
+      orderDir: 'desc',
+      limitCount: 100
+    });
+
+
+    // =====================================================
+    // 3. Combine both types
+    // =====================================================
+
+    const prescriptionMap = new Map();
+
+    [...digitalPrescriptions, ...uploadedPrescriptions].forEach(p => {
+      prescriptionMap.set(p.id, p);
+    });
+
+    const prescriptions = Array.from(
+      prescriptionMap.values()
+    ).sort((a, b) => {
+
+      const getTime = (value) => {
+        if (!value) return 0;
+
+        if (value?.seconds) {
+          return value.seconds * 1000;
+        }
+
+        if (value instanceof Date) {
+          return value.getTime();
+        }
+
+        return new Date(value).getTime() || 0;
+      };
+
+      return getTime(b.createdAt) - getTime(a.createdAt);
+    });
+
+
+    // =====================================================
+    // 4. No prescriptions
+    // =====================================================
 
     if (!prescriptions.length) {
 
@@ -76,247 +134,368 @@ async function loadPrescriptions() {
     }
 
 
-    // ------------------------------------------
-    // Render prescriptions
-    // ------------------------------------------
+    // =====================================================
+    // 5. Render both prescription types
+    // =====================================================
 
-    container.innerHTML = prescriptions.map(p => `
+    container.innerHTML = prescriptions.map(p => {
 
-      <div
-        class="card"
-        style="margin-bottom:var(--space-4)"
-      >
+      // ---------------------------------------------------
+      // Determine prescription type
+      // ---------------------------------------------------
 
-        <!-- ============================= -->
-        <!-- HEADER -->
-        <!-- ============================= -->
+      const isUploadedPrescription =
+        !!p.fileUrl;
 
-        <div class="card-header">
-
-          <div>
-
-            <div class="card-title">
-              ${p.diagnosis || 'Prescription'}
-            </div>
-
-            <div class="card-subtitle">
-              Dr. ${p.doctorName || '—'}
-              ·
-              ${formatDate(p.createdAt)}
-            </div>
-
-          </div>
-
-          <span class="badge badge-success">
-            Active
-          </span>
-
-        </div>
+      const isDigitalPrescription =
+        Array.isArray(p.medicines) &&
+        p.medicines.length > 0;
 
 
-        <!-- ============================= -->
-        <!-- MEDICINES -->
-        <!-- ============================= -->
+      // ---------------------------------------------------
+      // Doctor information
+      // ---------------------------------------------------
 
-        ${p.medicines?.length ? `
-
-          <div>
-
-            <div
-              style="
-                font-size:var(--text-xs);
-                color:var(--text-muted);
-                text-transform:uppercase;
-                margin-bottom:var(--space-2)
-              "
-            >
-              Medicines
-            </div>
+      const doctorName =
+        p.doctorName ||
+        'Doctor';
 
 
-            <div class="table-wrap">
+      // ---------------------------------------------------
+      // Prescription title
+      // ---------------------------------------------------
 
-              <table>
-
-                <thead>
-
-                  <tr>
-                    <th>Medicine</th>
-                    <th>Dosage</th>
-                    <th>Frequency</th>
-                    <th>Duration</th>
-                    <th>Instructions</th>
-                  </tr>
-
-                </thead>
+      const title =
+        isUploadedPrescription && !isDigitalPrescription
+          ? 'Previous Prescription'
+          : p.diagnosis || 'Digital Prescription';
 
 
-                <tbody>
+      return `
 
-                  ${p.medicines.map(m => `
+        <div
+          class="card"
+          style="margin-bottom:var(--space-4)"
+        >
 
-                    <tr>
+          <!-- ========================================= -->
+          <!-- HEADER -->
+          <!-- ========================================= -->
 
-                      <td>
-                        <strong>
-                          ${m.name || '—'}
-                        </strong>
-                      </td>
+          <div class="card-header">
 
-                      <td>
-                        ${m.dosage || '—'}
-                      </td>
+            <div>
 
-                      <td>
-                        ${m.frequency || '—'}
-                      </td>
+              <div class="card-title">
 
-                      <td>
-                        ${m.duration || '—'}
-                      </td>
-
-                      <td>
-                        ${m.instructions || '—'}
-                      </td>
-
-                    </tr>
-
-                  `).join('')}
-
-                </tbody>
-
-              </table>
-
-            </div>
-
-          </div>
-
-        ` : ''}
-
-
-        <!-- ============================= -->
-        <!-- DOCTOR NOTES -->
-        <!-- ============================= -->
-
-        ${p.notes ? `
-
-          <div
-            style="
-              margin-top:var(--space-3);
-              padding-top:var(--space-3);
-              border-top:1px solid var(--surface-border-subtle)
-            "
-          >
-
-            <span
-              style="
-                font-size:var(--text-xs);
-                color:var(--text-muted)
-              "
-            >
-              Doctor Notes:
-            </span>
-
-            <span
-              style="
-                font-size:var(--text-sm)
-              "
-            >
-              ${p.notes}
-            </span>
-
-          </div>
-
-        ` : ''}
-
-
-        <!-- ============================= -->
-        <!-- UPLOADED PRESCRIPTION -->
-        <!-- ============================= -->
-
-        ${p.fileUrl ? `
-
-          <div
-            style="
-              margin-top:var(--space-4);
-              padding-top:var(--space-4);
-              border-top:1px solid var(--surface-border-subtle)
-            "
-          >
-
-            <div
-              style="
-                font-size:var(--text-xs);
-                color:var(--text-muted);
-                text-transform:uppercase;
-                margin-bottom:var(--space-2)
-              "
-            >
-              Uploaded Prescription
-            </div>
-
-
-            <!-- Image preview -->
-
-            ${p.fileType?.startsWith('image/') ? `
-
-              <div style="margin-bottom:var(--space-3)">
-
-                <img
-                  src="${p.fileUrl}"
-                  alt="Prescription"
-                  style="
-                    max-width:300px;
-                    max-height:400px;
-                    width:auto;
-                    height:auto;
-                    display:block;
-                    border:1px solid var(--surface-border-subtle);
-                    border-radius:var(--radius-md);
-                    object-fit:contain;
-                  "
-                >
+                ${isUploadedPrescription && !isDigitalPrescription
+                  ? '📄 Previous Prescription'
+                  : '💊 ' + title
+                }
 
               </div>
 
-            ` : ''}
-
-
-            <!-- View button -->
-
-            <a
-              href="${p.fileUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              📄 View Prescription
-            </a>
-
-
-            <!-- Filename -->
-
-            ${p.fileName ? `
-
-              <span
-                style="
-                  margin-left:var(--space-3);
-                  font-size:var(--text-xs);
-                  color:var(--text-muted)
-                "
+              <div
+                class="card-subtitle"
               >
-                ${p.fileName}
-              </span>
+                ${doctorName !== 'Doctor'
+                  ? `Dr. ${doctorName}`
+                  : 'Doctor'
+                }
 
-            ` : ''}
+                ·
+
+                ${formatDate(p.createdAt)}
+
+              </div>
+
+            </div>
+
+
+            <span class="badge badge-success">
+
+              ${isUploadedPrescription && !isDigitalPrescription
+                ? 'Uploaded'
+                : 'Digital'
+              }
+
+            </span>
 
           </div>
 
-        ` : ''}
 
-      </div>
+          <!-- ========================================= -->
+          <!-- DIGITAL PRESCRIPTION -->
+          <!-- ========================================= -->
 
-    `).join('');
+          ${isDigitalPrescription ? `
+
+            <div
+              style="
+                margin-top:var(--space-3);
+              "
+            >
+
+              ${p.diagnosis ? `
+
+                <div
+                  style="
+                    margin-bottom:var(--space-4);
+                  "
+                >
+
+                  <div
+                    style="
+                      font-size:var(--text-xs);
+                      color:var(--text-muted);
+                      text-transform:uppercase;
+                      margin-bottom:4px;
+                    "
+                  >
+                    Diagnosis
+                  </div>
+
+                  <div
+                    style="
+                      font-size:var(--text-sm);
+                      font-weight:var(--weight-medium);
+                    "
+                  >
+                    ${p.diagnosis}
+                  </div>
+
+                </div>
+
+              ` : ''}
+
+
+              <div
+                style="
+                  font-size:var(--text-xs);
+                  color:var(--text-muted);
+                  text-transform:uppercase;
+                  margin-bottom:var(--space-2);
+                "
+              >
+                Medicines
+              </div>
+
+
+              <div class="table-wrap">
+
+                <table>
+
+                  <thead>
+
+                    <tr>
+                      <th>Medicine</th>
+                      <th>Dosage</th>
+                      <th>Frequency</th>
+                      <th>Duration</th>
+                      <th>Instructions</th>
+                    </tr>
+
+                  </thead>
+
+
+                  <tbody>
+
+                    ${p.medicines.map(m => `
+
+                      <tr>
+
+                        <td>
+                          <strong>
+                            ${m.name || '—'}
+                          </strong>
+                        </td>
+
+                        <td>
+                          ${m.dosage || '—'}
+                        </td>
+
+                        <td>
+                          ${m.frequency || '—'}
+                        </td>
+
+                        <td>
+                          ${m.duration || '—'}
+                        </td>
+
+                        <td>
+                          ${m.instructions || '—'}
+                        </td>
+
+                      </tr>
+
+                    `).join('')}
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+
+              ${p.notes ? `
+
+                <div
+                  style="
+                    margin-top:var(--space-4);
+                    padding-top:var(--space-3);
+                    border-top:1px solid var(--surface-border-subtle);
+                  "
+                >
+
+                  <div
+                    style="
+                      font-size:var(--text-xs);
+                      color:var(--text-muted);
+                      text-transform:uppercase;
+                      margin-bottom:4px;
+                    "
+                  >
+                    Doctor Notes
+                  </div>
+
+                  <div
+                    style="
+                      font-size:var(--text-sm);
+                    "
+                  >
+                    ${p.notes}
+                  </div>
+
+                </div>
+
+              ` : ''}
+
+            </div>
+
+          ` : ''}
+
+
+          <!-- ========================================= -->
+          <!-- PREVIOUS / UPLOADED PRESCRIPTION -->
+          <!-- ========================================= -->
+
+          ${isUploadedPrescription ? `
+
+            <div
+              style="
+                margin-top:var(--space-4);
+                padding-top:var(--space-4);
+                border-top:1px solid var(--surface-border-subtle);
+              "
+            >
+
+              <div
+                style="
+                  font-size:var(--text-xs);
+                  color:var(--text-muted);
+                  text-transform:uppercase;
+                  margin-bottom:var(--space-2);
+                "
+              >
+                Uploaded Prescription
+              </div>
+
+
+              <!-- IMAGE PREVIEW -->
+
+              ${p.fileType?.startsWith('image/') ? `
+
+                <div
+                  style="
+                    margin-bottom:var(--space-3);
+                  "
+                >
+
+                  <img
+                    src="${p.fileUrl}"
+                    alt="Uploaded prescription"
+                    style="
+                      max-width:100%;
+                      width:auto;
+                      max-height:500px;
+                      height:auto;
+                      display:block;
+                      border:1px solid var(--surface-border-subtle);
+                      border-radius:var(--radius-md);
+                      object-fit:contain;
+                    "
+                  >
+
+                </div>
+
+              ` : ''}
+
+
+              <!-- PDF -->
+
+              ${p.fileType === 'application/pdf' ? `
+
+                <div
+                  style="
+                    margin-bottom:var(--space-3);
+                  "
+                >
+
+                  <div
+                    style="
+                      padding:var(--space-4);
+                      border:1px solid var(--surface-border-subtle);
+                      border-radius:var(--radius-md);
+                      background:var(--surface-secondary);
+                    "
+                  >
+
+                    📄 PDF Prescription
+
+                  </div>
+
+                </div>
+
+              ` : ''}
+
+
+              <!-- VIEW BUTTON -->
+
+              <a
+                href="${p.fileUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                📄 View Prescription
+              </a>
+
+
+              ${p.fileName ? `
+
+                <span
+                  style="
+                    margin-left:var(--space-3);
+                    font-size:var(--text-xs);
+                    color:var(--text-muted);
+                  "
+                >
+                  ${p.fileName}
+                </span>
+
+              ` : ''}
+
+            </div>
+
+          ` : ''}
+
+
+        </div>
+
+      `;
+
+    }).join('');
+
 
   } catch (err) {
 
@@ -325,10 +504,12 @@ async function loadPrescriptions() {
       err
     );
 
-    container.innerHTML =
-      `<p style="color:var(--text-muted)">
+    container.innerHTML = `
+      <p style="color:var(--text-muted)">
         Could not load prescriptions.
-      </p>`;
+      </p>
+    `;
+
   }
 }
 
@@ -364,6 +545,7 @@ async function loadNotifications() {
     `).join('');
   } catch (err) {
     container.innerHTML = `<p style="color:var(--text-muted);padding:var(--space-4)">Could not load notifications.</p>`;
+    console.log(err);
   }
 }
 
@@ -389,6 +571,7 @@ async function markAllRead() {
     toast.success('All notifications marked as read');
   } catch (err) {
     toast.error('Error', err.message);
+    console.log(err);
   }
 }
 

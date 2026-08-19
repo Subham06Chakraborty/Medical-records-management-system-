@@ -58,6 +58,8 @@ async function loadAppointments() {
     renderCancelled(cancelledTbody, cancelled);
   } catch (err) {
     upcomingTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Could not load appointments.</td></tr>`;
+    console.log("hiii");
+    console.log(err);
   }
 }
 

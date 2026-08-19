@@ -1,0 +1,329 @@
+/* =========================================================
+   HEALTH RECORDS — MEDICAL RECORD CARDS
+   ========================================================= */
+
+.medical-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+
+/* ── Record Card ───────────────────────────────────────── */
+
+.record-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.record-card:hover {
+  border-color: var(--surface-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.record-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.record-type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.record-type-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-md);
+
+  background: rgba(70, 130, 220, 0.12);
+  color: var(--color-primary-500);
+
+  font-size: 1.25rem;
+}
+
+.record-type-label {
+  display: block;
+
+  margin-bottom: var(--space-1);
+
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.record-type h3 {
+  margin: 0;
+
+  color: var(--text-primary);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+
+/* ── Status ─────────────────────────────────────────────── */
+
+.record-status {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+
+  white-space: nowrap;
+}
+
+.record-status.completed {
+  background: rgba(60, 180, 100, 0.12);
+  color: var(--color-success-500);
+}
+
+.record-status.available {
+  background: rgba(70, 130, 220, 0.12);
+  color: var(--color-primary-500);
+}
+
+
+/* ── Doctor ─────────────────────────────────────────────── */
+
+.record-doctor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  padding: var(--space-4) 0;
+
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.doctor-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(70, 130, 220, 0.12);
+  color: var(--color-primary-500);
+
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+.record-doctor strong {
+  display: block;
+
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.record-doctor span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+
+/* ── Medical Information ───────────────────────────────── */
+
+.record-information {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+
+  background: var(--surface-card);
+}
+
+.info-item {
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.info-item + .info-item {
+  border-left: 1px solid var(--surface-border);
+}
+
+.info-item span {
+  display: block;
+
+  margin-bottom: var(--space-1);
+
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.info-item strong {
+  display: block;
+
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-relaxed);
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ── Footer ─────────────────────────────────────────────── */
+
+.record-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.record-date {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.view-record {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--color-primary-500);
+
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+
+  cursor: pointer;
+}
+
+.view-record:hover {
+  color: var(--color-primary-700);
+}
+
+.view-record span {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.view-record:hover span {
+  transform: translateX(3px);
+}
+
+
+/* ── Loading ────────────────────────────────────────────── */
+
+.records-loading {
+  padding: var(--space-8);
+
+  text-align: center;
+
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+
+/* ── Empty State ────────────────────────────────────────── */
+
+.medical-timeline .empty-state {
+  margin-top: var(--space-4);
+}
+
+
+/* ── Responsive ────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+
+  .record-card {
+    padding: var(--space-4);
+  }
+
+  .record-card-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .record-status {
+    align-self: flex-start;
+  }
+
+  .record-information {
+    grid-template-columns: 1fr;
+  }
+
+  .info-item + .info-item {
+    border-left: none;
+    border-top: 1px solid var(--surface-border);
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .record-type h3 {
+    font-size: var(--text-base);
+  }
+
+  .record-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .view-record {
+    align-self: flex-end;
+  }
+
+}

@@ -36,7 +36,7 @@ async function loadPrescriptions() {
     container.innerHTML = prescriptions.map(p => `
       <div class="card" style="margin-bottom:var(--space-4)">
         <div class="card-header">
-          <div><div class="card-title">${p.diagnosis || 'Prescription'}</div><div class="card-subtitle">Patient: ${p.patientName || p.patientId} · ${formatDate(p.createdAt)}</div></div>
+          <div><div class="card-title">${p.diagnosis || 'Prescription'}</div><div class="card-subtitle">Patient: ${p.patientName || p.patient_UserId} · ${formatDate(p.createdAt)}</div></div>
         </div>
         ${p.medicines?.length ? `
           <div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead><tbody>
@@ -45,7 +45,7 @@ async function loadPrescriptions() {
         ${p.notes ? `<p style="font-size:var(--text-sm);color:var(--text-muted);margin-top:var(--space-3)">Notes: ${p.notes}</p>` : ''}
       </div>
     `).join('');
-  } catch (err) { container.innerHTML = `<p style="color:var(--text-muted)">Could not load prescriptions.</p>`; }
+  } catch (err) { container.innerHTML = `<p style="color:var(--text-muted)">Could not load prescriptions.</p>`; console.log(err); }
 }
 
 function addMedicineRow() {
@@ -67,9 +67,53 @@ function addMedicineRow() {
 
 async function savePrescription() {
   const form = document.getElementById('rx-form');
-  const patientId = form.patientId.value.trim();
+  const patient_UserId = form.patientId.value.trim();
   const diagnosis = form.diagnosis.value.trim();
-  if (!patientId || !diagnosis) return toast.warning('Required', 'Patient ID and diagnosis are required.');
+  if (!patient_UserId || !diagnosis) return toast.warning('Required', 'Patient ID and diagnosis are required.');
+
+  let patient;
+  try {
+
+    const patients =
+      await queryCollection('patients', {
+        filters: [
+          {
+            field: 'patient_UserId',
+            op: '==',
+            value: patient_UserId
+          }
+        ],
+        limitCount: 1
+      });
+
+    if (!patients.length) {
+
+      return toast.warning(
+        'Patient not found',
+        `No patient found with ID ${patient_UserId}.`
+      );
+
+    }
+
+    patient = patients[0];
+
+  } catch (err) {
+
+    console.error(
+      'Patient lookup failed:',
+      err
+    );
+
+    return toast.error(
+      'Error',
+      'Could not find the patient.'
+    );
+
+  }
+
+  // Firebase UID of the patient
+  const patientUid =
+    patient.uid || patient.id;
 
   // Collect medicines
   const entries = document.querySelectorAll('.medicine-entry');
@@ -89,7 +133,7 @@ async function savePrescription() {
   btn.disabled = true;
   try {
     await createDoc('prescriptions', {
-      patientId, diagnosis, medicines, notes: form.notes.value.trim(),
+      patientUid, patient_UserId, diagnosis, medicines, notes: form.notes.value.trim(),
       doctorId: currentUser.uid, doctorName: `${userData.firstName} ${userData.lastName}`,
     });
     toast.success('Prescription issued!');
