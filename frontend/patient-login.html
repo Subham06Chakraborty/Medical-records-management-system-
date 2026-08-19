@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="MediVault Patient Login">
+
+    <title>MediVault | Patient Login</title>
+
+
+    <!-- Patient Login CSS -->
+    <link rel="stylesheet"
+          href="patient-login.css">
+
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MAIN LOGIN PAGE
+    ========================= -->
+
+    <main class="login-page">
+
+
+        <!-- =========================
+             BRAND
+        ========================= -->
+
+        <div class="brand">
+
+            <a href="index.html"
+               class="brand-logo">
+
+                <span class="logo-icon">
+                    +
+                </span>
+
+                <span>
+                    MediVault
+                </span>
+
+            </a>
+
+
+            <p>
+                Your Medical History.
+                Secured. Connected.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             LOGIN CONTAINER
+        ========================= -->
+
+        <section class="login-container">
+
+
+            <!-- =========================
+                 LEFT SIDE
+            ========================= -->
+
+            <div class="login-visual">
+
+
+                <div class="visual-glow"></div>
+
+
+                <div class="visual-content">
+
+
+                    <span class="eyebrow">
+                        PATIENT PORTAL
+                    </span>
+
+
+                    <h1>
+
+                        Your health records,
+
+                        <span>
+                            one secure vault.
+                        </span>
+
+                    </h1>
+
+
+                    <p>
+
+                        Access your medical history,
+                        reports, prescriptions,
+                        appointments and health timeline
+                        from one secure place.
+
+                    </p>
+
+
+
+                    <!-- FEATURES -->
+
+                    <div class="visual-points">
+
+
+                        <div>
+
+                            <span>✓</span>
+
+                            Secure medical records
+
+                        </div>
+
+
+                        <div>
+
+                            <span>✓</span>
+
+                            Complete health timeline
+
+                        </div>
+
+
+                        <div>
+
+                            <span>✓</span>
+
+                            Connect with your doctor
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 RIGHT SIDE LOGIN CARD
+            ========================= -->
+
+            <div class="login-card">
+
+
+                <!-- HEADER -->
+
+                <div class="card-header">
+
+                    <span class="portal-label">
+                        PATIENT LOGIN
+                    </span>
+
+
+                    <h2>
+                        Welcome back
+                    </h2>
+
+
+                    <p>
+                        Sign in to access your MediVault.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =========================
+                     LOGIN FORM
+                ========================= -->
+
+                <form id="patientLoginForm"
+                      novalidate>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="input-group">
+
+                        <label for="patientEmail">
+                            Email address
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="patientEmail"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                        <small
+                            class="error"
+                            id="patientEmailError">
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-group">
+
+
+                        <div class="label-row">
+
+                            <label for="patientPassword">
+                                Password
+                            </label>
+
+
+                            <a href="#"
+                               id="forgotPatientPassword">
+
+                                Forgot password?
+
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="password-box">
+
+
+                            <input
+                                type="password"
+                                id="patientPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="togglePatientPassword">
+
+                                Show
+
+                            </button>
+
+
+                        </div>
+
+
+                        <small
+                            class="error"
+                            id="patientPasswordError">
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- REMEMBER ME -->
+
+                    <label class="remember-row">
+
+
+                        <input
+                            type="checkbox"
+                            id="rememberPatient"
+                        >
+
+
+                        <span>
+                            Remember me
+                        </span>
+
+
+                    </label>
+
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="login-btn">
+
+                        Sign in as Patient
+
+                        <span>
+                            →
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- MESSAGE -->
+
+                    <p
+                        class="form-message"
+                        id="patientFormMessage">
+                    </p>
+
+
+                </form>
+
+
+
+                <!-- =========================
+                     CREATE ACCOUNT
+                ========================= -->
+
+                <div class="divider">
+
+                    <span>
+                        New to MediVault?
+                    </span>
+
+                </div>
+
+
+                <a href="#"
+                   class="create-link"
+                   id="patientCreateAccount">
+
+                    Create a patient account
+
+                </a>
+
+
+
+                <!-- =========================
+                     SWITCH TO DOCTOR
+                ========================= -->
+
+                <div class="switch-portal">
+
+                    <span>
+                        Are you a doctor?
+                    </span>
+
+
+                    <a href="doctor-login.html">
+
+                        Doctor Login
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =========================
+                     BACK TO HOME
+                ========================= -->
+
+                <a href="index.html"
+                   class="back-home">
+
+                    ← Back to MediVault
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             FOOTER
+        ========================= -->
+
+        <footer>
+
+            <span>
+                © 2026 MediVault
+            </span>
+
+
+            <span>
+                Secure healthcare management
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         PATIENT LOGIN JAVASCRIPT
+    ========================= -->
+
+    <script src="patient-login.js"></script>
+
+
+</body>
+
+</html>

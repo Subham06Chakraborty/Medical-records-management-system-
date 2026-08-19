@@ -321,19 +321,59 @@
             <p style="font-size:var(--text-sm); color:var(--text-muted); margin-bottom:var(--space-4)">
               I am registering as a:
             </p>
-            <div class="role-selector">
+            <div class="role-selector" style="grid-template-columns: repeat(2, 1fr); gap: var(--space-2);">
               <div class="role-card selected" id="role-patient" data-role="patient">
                 <div class="role-icon">🏥</div>
                 <div class="role-name">Patient</div>
-                <div class="role-desc">Book appointments & manage records</div>
+                <div class="role-desc">Book appointments & records</div>
               </div>
               <div class="role-card" id="role-doctor" data-role="doctor">
                 <div class="role-icon">👨‍⚕️</div>
                 <div class="role-name">Doctor</div>
-                <div class="role-desc">Manage patients & consultations</div>
+                <div class="role-desc">Manage patients & consults</div>
+              </div>
+              <div class="role-card" id="role-admin" data-role="admin">
+                <div class="role-icon">🏛️</div>
+                <div class="role-name">Admin</div>
+                <div class="role-desc">Hospital management</div>
+              </div>
+              <div class="role-card" id="role-pharmacy" data-role="pharmacy">
+                <div class="role-icon">💊</div>
+                <div class="role-name">Pharmacy</div>
+                <div class="role-desc">Medicines & dispensing</div>
+              </div>
+              <div class="role-card" id="role-lab" data-role="lab">
+                <div class="role-icon">🔬</div>
+                <div class="role-name">Laboratory</div>
+                <div class="role-desc">Tests & lab results</div>
+              </div>
+              <div class="role-card" id="role-radiology" data-role="radiology">
+                <div class="role-icon">🩻</div>
+                <div class="role-name">Radiology</div>
+                <div class="role-desc">X-Ray, MRI & scans</div>
+              </div>
+              <div class="role-card" id="role-nurse" data-role="nurse">
+                <div class="role-icon">👩‍⚕️</div>
+                <div class="role-name">Nurse</div>
+                <div class="role-desc">Ward & patient care</div>
+              </div>
+              <div class="role-card" id="role-billing" data-role="billing">
+                <div class="role-icon">💰</div>
+                <div class="role-name">Billing</div>
+                <div class="role-desc">Invoices & payments</div>
+              </div>
+              <div class="role-card" id="role-ambulance" data-role="ambulance">
+                <div class="role-icon">🚑</div>
+                <div class="role-name">Ambulance</div>
+                <div class="role-desc">Emergency dispatch</div>
+              </div>
+              <div class="role-card" id="role-reception" data-role="reception">
+                <div class="role-icon">🗂️</div>
+                <div class="role-name">Reception</div>
+                <div class="role-desc">Front desk & queue</div>
               </div>
             </div>
-            <button class="btn btn-primary btn-lg" id="role-next-btn" style="width:100%">
+            <button class="btn btn-primary btn-lg" id="role-next-btn" style="width:100%; margin-top: var(--space-4)">
               Continue →
             </button>
           </div>

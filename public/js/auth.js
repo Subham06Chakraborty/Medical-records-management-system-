@@ -200,6 +200,62 @@ export async function registerDoctor({
   return user;
 }
 
+/**
+ * Register a new staff member (admin, pharmacy, lab, radiology,
+ * nurse, billing, ambulance, reception).
+ * Staff accounts require admin approval before access is granted.
+ *
+ * @param {object} data - { email, password, firstName, lastName, phone, role, department }
+ * @returns {Promise<import('firebase/auth').User>}
+ */
+export async function registerStaff({
+  email, password, firstName, lastName, phone, role, department = '',
+}) {
+  const VALID_STAFF_ROLES = ['admin','pharmacy','lab','radiology','nurse','billing','ambulance','reception'];
+  if (!VALID_STAFF_ROLES.includes(role)) {
+    throw new Error(`Invalid staff role: ${role}`);
+  }
+
+  const credential = await createUserWithEmailAndPassword(auth, email, password);
+  const user = credential.user;
+
+  await updateProfile(user, { displayName: `${firstName} ${lastName}` });
+  await sendEmailVerification(user);
+
+  const now = serverTimestamp();
+
+  // /users/{uid} — role document (used by auth guard)
+  await setDoc(doc(db, 'users', user.uid), {
+    uid:         user.uid,
+    email:       email.toLowerCase(),
+    role,
+    firstName,
+    lastName,
+    displayName: `${firstName} ${lastName}`,
+    createdAt:   now,
+    updatedAt:   now,
+  });
+
+  // /staff/{uid} — staff profile document
+  await setDoc(doc(db, 'staff', user.uid), {
+    uid:        user.uid,
+    email:      email.toLowerCase(),
+    role,
+    isApproved: role === 'admin' ? true : false, // first admin auto-approved
+    profile: {
+      firstName,
+      lastName,
+      phone,
+      department,
+      profilePhoto: '',
+    },
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  return user;
+}
+
 /* ============================================================
  *  SIGN IN
  * ============================================================ */

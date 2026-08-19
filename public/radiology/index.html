@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radiology Dashboard — MediVault</title>
+  <meta name="description" content="MediVault Radiology Portal — Manage imaging requests, upload scans and radiology reports.">
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link active">🩻 <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Imaging</span>
+      <a href="requests.html" class="sidebar-link">📥 <span class="link-text">Scan Requests</span></a>
+      <a href="scans.html" class="sidebar-link">🖼️ <span class="link-text">Upload Scans</span></a>
+      <a href="history.html" class="sidebar-link">📂 <span class="link-text">Patient History</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">R</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Radiology</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Radiology Dashboard</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header"><h1 id="dash-title">Radiology Dashboard</h1><p id="dash-subtitle">Imaging requests & scan reports</p></div>
+    <div class="grid-stats" id="stats-grid">
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div class="card"><div class="card-header"><div class="card-title">Pending Scan Requests</div><a href="requests.html" class="btn btn-ghost btn-sm">View all</a></div><div id="pending-scans"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Today's Scan Queue</div><a href="scans.html" class="btn btn-ghost btn-sm">Upload</a></div><div id="scan-queue"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Recent Reports</div><a href="history.html" class="btn btn-ghost btn-sm">View all</a></div><div id="recent-scans"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Quick Actions</div></div><div class="flex-col"><a href="requests.html" class="btn btn-primary">📥 View Scan Requests</a><a href="scans.html" class="btn btn-secondary">🖼️ Upload Scan Images</a><a href="history.html" class="btn btn-secondary">📂 Patient History</a></div></div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/radiology/dashboard.js"></script>
+</body>
+</html>

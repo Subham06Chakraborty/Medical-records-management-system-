@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratory Dashboard — MediVault</title>
+  <meta name="description" content="MediVault Laboratory Portal — Manage test requests, upload results and lab reports.">
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link active">🔬 <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Tests</span>
+      <a href="requests.html" class="sidebar-link">📥 <span class="link-text">Test Requests</span></a>
+      <a href="results.html" class="sidebar-link">📋 <span class="link-text">Upload Results</span></a>
+      <a href="reports.html" class="sidebar-link">📄 <span class="link-text">Report History</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">L</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Laboratory</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Laboratory Dashboard</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header"><h1 id="dash-title">Laboratory Dashboard</h1><p id="dash-subtitle">Test requests & results overview</p></div>
+    <div class="grid-stats" id="stats-grid">
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div class="card"><div class="card-header"><div class="card-title">Pending Test Requests</div><a href="requests.html" class="btn btn-ghost btn-sm">View all</a></div><div id="pending-tests"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Results Due Today</div><a href="results.html" class="btn btn-ghost btn-sm">Upload</a></div><div id="results-due"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Recent Reports</div><a href="reports.html" class="btn btn-ghost btn-sm">History</a></div><div id="recent-reports"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Quick Actions</div></div><div class="flex-col"><a href="requests.html" class="btn btn-primary">📥 View Test Requests</a><a href="results.html" class="btn btn-secondary">📋 Upload Results</a><a href="reports.html" class="btn btn-secondary">📄 Report History</a></div></div>
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script type="module" src="../js/lab/dashboard.js"></script>
+</body>
+</html>
