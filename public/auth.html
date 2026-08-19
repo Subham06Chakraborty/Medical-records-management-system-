@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — Digital Health Records</title>
+  <meta name="description" content="MediVault is your secure digital health record management system. Access appointments, prescriptions, and medical records anytime, anywhere.">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Auth page specific ──────────────────────────────── */
+    .auth-hero-content { position: relative; z-index: 1; }
+
+    .hero-logo {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-xl);
+      background: var(--gradient-brand);
+      display: flex; align-items: center; justify-content: center;
+      font-size: var(--text-2xl); font-weight: var(--weight-bold);
+      color: white; margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-glow-primary);
+    }
+
+    .hero-tagline {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      background: rgba(70,130,220,0.15);
+      border: 1px solid rgba(70,130,220,0.25);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs); font-weight: var(--weight-medium);
+      color: var(--color-primary-300);
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: var(--weight-extrabold);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 30%, hsl(215,80%,70%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-desc {
+      font-size: var(--text-base);
+      color: rgba(255,255,255,0.55);
+      line-height: var(--leading-relaxed);
+      max-width: 420px;
+      margin-bottom: var(--space-10);
+    }
+
+    .feature-pill {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs); color: rgba(255,255,255,0.6);
+      margin-right: var(--space-2); margin-bottom: var(--space-2);
+    }
+
+    .feature-pill span { color: var(--color-accent-400); }
+
+    /* ── Auth card ───────────────────────────────────────── */
+    .auth-card {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .auth-card-logo {
+      display: flex; align-items: center; gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .auth-card-logo .mini-logo {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--gradient-brand);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: var(--weight-bold); font-size: var(--text-base);
+      color: white;
+    }
+
+    .auth-card-logo .brand-name {
+      font-size: var(--text-lg); font-weight: var(--weight-bold);
+      background: var(--gradient-brand);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Tabs ────────────────────────────────────────────── */
+    .auth-tabs {
+      display: flex;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      margin-bottom: var(--space-6);
+    }
+
+    .auth-tab-btn {
+      flex: 1; padding: var(--space-3);
+      border-radius: calc(var(--radius-md) - 2px);
+      font-size: var(--text-sm); font-weight: var(--weight-medium);
+      color: var(--text-muted); text-align: center;
+      cursor: pointer;
+      transition: background var(--duration-fast), color var(--duration-fast);
+    }
+
+    .auth-tab-btn.active {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ── Role selector ───────────────────────────────────── */
+    .role-selector {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: var(--space-3); margin-bottom: var(--space-5);
+    }
+
+    .role-card {
+      border: 2px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      text-align: center; cursor: pointer;
+      transition: border-color var(--duration-fast), background var(--duration-fast);
+    }
+
+    .role-card:hover {
+      border-color: var(--color-primary-600);
+      background: rgba(70,130,220,0.04);
+    }
+
+    .role-card.selected {
+      border-color: var(--color-primary-500);
+      background: rgba(70,130,220,0.08);
+    }
+
+    .role-card .role-icon { font-size: 1.75rem; margin-bottom: var(--space-2); }
+    .role-card .role-name { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text-primary); }
+    .role-card .role-desc { font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; }
+
+    /* ── Step: OTP verification ──────────────────────────── */
+    .otp-input-group { display: flex; gap: var(--space-2); justify-content: center; margin: var(--space-5) 0; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+    /* ── Terms ───────────────────────────────────────────── */
+    .terms-text { font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-4); line-height: 1.5; }
+    .terms-text a { color: var(--color-primary-400); }
+
+    .error-message {
+      background: rgba(220,60,60,0.08);
+      border: 1px solid rgba(220,60,60,0.25);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-danger-500);
+      margin-bottom: var(--space-4);
+      display: none;
+    }
+    .error-message.visible { display: block; }
+
+    .success-message {
+      background: rgba(60,180,100,0.08);
+      border: 1px solid rgba(60,180,100,0.25);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-success-500);
+      margin-bottom: var(--space-4);
+      display: none;
+    }
+    .success-message.visible { display: block; }
+
+    /* ── Decorative circles ──────────────────────────────── */
+    .hero-circles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+    }
+
+    .hero-circle-1 {
+      width: 600px; height: 600px;
+      background: var(--color-primary-500);
+      bottom: -200px; right: -200px;
+    }
+
+    .hero-circle-2 {
+      width: 300px; height: 300px;
+      background: var(--color-accent-500);
+      top: 100px; left: -100px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ TOAST CONTAINER ════════ -->
+<div id="toast-container"></div>
+
+<!-- ════════ AUTH PAGE ════════ -->
+<div class="auth-page">
+
+  <!-- ── Hero Panel ──────────────────────────────────────── -->
+  <div class="auth-hero">
+    <div class="hero-circles">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+    </div>
+
+    <div class="auth-hero-content">
+      <div class="hero-logo">
+        <img src="assets/logo.jpg" alt="MediVault" style="width:100%; height:100%; object-fit:cover; border-radius:inherit; mix-blend-mode:screen;">
+      </div>
+
+      <div class="hero-tagline">
+        <span>●</span> Digital Health Record Management
+      </div>
+
+      <h1 class="hero-title">
+        Your Health.<br>
+        Your Records.<br>
+        Your Control.
+      </h1>
+
+      <p class="hero-desc">
+        MediVault securely stores all your medical records, appointments,
+        prescriptions, and lab reports — accessible anytime from any device.
+      </p>
+
+      <div>
+        <div class="feature-pill"><span>✓</span> Secure Firebase Hosting</div>
+        <div class="feature-pill"><span>✓</span> Real-time Sync</div>
+        <div class="feature-pill"><span>✓</span> Doctor Collaboration</div>
+        <div class="feature-pill"><span>✓</span> Emergency Access</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Auth Form Panel ─────────────────────────────────── -->
+  <div class="auth-form-panel">
+    <div class="auth-form-container">
+
+      <!-- Logo -->
+      <div class="auth-card-logo">
+        <div class="mini-logo">
+          <img src="assets/logo.jpg" alt="MediVault" style="width:100%; height:100%; object-fit:cover; border-radius:inherit; mix-blend-mode:screen;">
+        </div>
+        <span class="brand-name">MediVault</span>
+      </div>
+
+      <!-- Error / Success banners -->
+      <div class="error-message" id="auth-error" role="alert"></div>
+      <div class="success-message" id="auth-success" role="status"></div>
+
+      <!-- ── LOGIN / REGISTER TABS ── -->
+      <div id="auth-card" class="auth-card">
+
+        <div class="auth-tabs" role="tablist">
+          <div class="auth-tab-btn active" id="tab-login" role="tab" aria-selected="true" data-tab="login">Sign In</div>
+          <div class="auth-tab-btn" id="tab-register" role="tab" aria-selected="false" data-tab="register">Create Account</div>
+        </div>
+
+        <!-- ════ LOGIN PANEL ════ -->
+        <div id="panel-login">
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label required" for="login-email">Email Address</label>
+              <div class="input-group">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                <input type="email" id="login-email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required" for="login-password">Password</label>
+              <div class="input-group">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                <input type="password" id="login-password" name="password" class="form-input" placeholder="••••••••" autocomplete="current-password" required>
+              </div>
+            </div>
+
+            <div style="text-align:right; margin-bottom: var(--space-5);">
+              <a href="#" id="forgot-link" style="font-size:var(--text-sm)">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" id="login-btn" style="width:100%">
+              <span class="btn-text">Sign In to MediVault</span>
+            </button>
+          </form>
+
+          <!-- Verification email resend -->
+          <div id="resend-verify" style="display:none; margin-top:var(--space-4); text-align:center">
+            <p style="font-size:var(--text-sm); color:var(--text-muted); margin-bottom:var(--space-2)">
+              Didn't receive the verification email?
+            </p>
+            <button class="btn btn-outline btn-sm" id="resend-btn">Resend Verification Email</button>
+          </div>
+        </div>
+
+        <!-- ════ REGISTER PANEL ════ -->
+        <div id="panel-register" style="display:none">
+
+          <!-- Step 1: Role selection -->
+          <div id="reg-step-role">
+            <p style="font-size:var(--text-sm); color:var(--text-muted); margin-bottom:var(--space-4)">
+              I am registering as a:
+            </p>
+            <div class="role-selector" style="grid-template-columns: repeat(2, 1fr); gap: var(--space-2);">
+              <div class="role-card selected" id="role-patient" data-role="patient">
+                <div class="role-icon">🏥</div>
+                <div class="role-name">Patient</div>
+                <div class="role-desc">Book appointments & records</div>
+              </div>
+              <div class="role-card" id="role-doctor" data-role="doctor">
+                <div class="role-icon">👨‍⚕️</div>
+                <div class="role-name">Doctor</div>
+                <div class="role-desc">Manage patients & consults</div>
+              </div>
+              <div class="role-card" id="role-admin" data-role="admin">
+                <div class="role-icon">🏛️</div>
+                <div class="role-name">Admin</div>
+                <div class="role-desc">Hospital management</div>
+              </div>
+              <div class="role-card" id="role-pharmacy" data-role="pharmacy">
+                <div class="role-icon">💊</div>
+                <div class="role-name">Pharmacy</div>
+                <div class="role-desc">Medicines & dispensing</div>
+              </div>
+              <div class="role-card" id="role-lab" data-role="lab">
+                <div class="role-icon">🔬</div>
+                <div class="role-name">Laboratory</div>
+                <div class="role-desc">Tests & lab results</div>
+              </div>
+              <div class="role-card" id="role-radiology" data-role="radiology">
+                <div class="role-icon">🩻</div>
+                <div class="role-name">Radiology</div>
+                <div class="role-desc">X-Ray, MRI & scans</div>
+              </div>
+              <div class="role-card" id="role-nurse" data-role="nurse">
+                <div class="role-icon">👩‍⚕️</div>
+                <div class="role-name">Nurse</div>
+                <div class="role-desc">Ward & patient care</div>
+              </div>
+              <div class="role-card" id="role-billing" data-role="billing">
+                <div class="role-icon">💰</div>
+                <div class="role-name">Billing</div>
+                <div class="role-desc">Invoices & payments</div>
+              </div>
+              <div class="role-card" id="role-ambulance" data-role="ambulance">
+                <div class="role-icon">🚑</div>
+                <div class="role-name">Ambulance</div>
+                <div class="role-desc">Emergency dispatch</div>
+              </div>
+              <div class="role-card" id="role-reception" data-role="reception">
+                <div class="role-icon">🗂️</div>
+                <div class="role-name">Reception</div>
+                <div class="role-desc">Front desk & queue</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg" id="role-next-btn" style="width:100%; margin-top: var(--space-4)">
+              Continue →
+            </button>
+          </div>
+
+          <!-- Step 2: Registration form -->
+          <div id="reg-step-form" style="display:none">
+            <form id="register-form" novalidate>
+
+              <!-- Shared fields -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label required" for="reg-first">First Name</label>
+                  <input type="text" id="reg-first" name="firstName" class="form-input" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required" for="reg-last">Last Name</label>
+                  <input type="text" id="reg-last" name="lastName" class="form-input" placeholder="Doe" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-email">Email Address</label>
+                <div class="input-group">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                  <input type="email" id="reg-email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-phone">Phone Number</label>
+                <input type="tel" id="reg-phone" name="phone" class="form-input" placeholder="9876543210" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-dateOfBirth">dateOfBirth</label>
+                <input type="text" id="reg-dateOfBirth" name="dateOfBirth" class="form-input" placeholder="dd/mm/yyyy" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-gender">gender</label>
+                <select id="reg-gender" name="gender" class="form-select">
+                    <option value="">Select specialization</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-city">City</label>
+                <input type="text" id="reg-city" name="city" class="form-input" >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-state">State</label>
+                <input type="text" id="reg-state" name="state" class="form-input" >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-pincode">pincode</label>
+                <input type="tel" id="reg-pincode" name="pincode" class="form-input" >
+              </div>
+
+              <!-- Doctor-only fields -->
+              <div id="doctor-fields" style="display:none">
+                <div class="form-group">
+                  <label class="form-label required" for="reg-reg-no">Medical Registration No.</label>
+                  <input type="text" id="reg-reg-no" name="registrationNumber" class="form-input" placeholder="MCI12345">
+                </div>
+                <div class="form-group">
+                  <label class="form-label required" for="reg-spec">Specialization</label>
+                  <select id="reg-spec" name="specialization" class="form-select">
+                    <option value="">Select specialization</option>
+                    <option>General Medicine</option>
+                    <option>Cardiology</option>
+                    <option>Dermatology</option>
+                    <option>ENT</option>
+                    <option>Gastroenterology</option>
+                    <option>Neurology</option>
+                    <option>Oncology</option>
+                    <option>Ophthalmology</option>
+                    <option>Orthopedics</option>
+                    <option>Pediatrics</option>
+                    <option>Psychiatry</option>
+                    <option>Pulmonology</option>
+                    <option>Radiology</option>
+                    <option>Surgery</option>
+                    <option>Urology</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-password">Password</label>
+                <input type="password" id="reg-password" name="password" class="form-input" placeholder="Min. 8 characters" autocomplete="new-password" required minlength="8">
+                <span class="form-hint">Minimum 8 characters</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label required" for="reg-confirm">Confirm Password</label>
+                <input type="password" id="reg-confirm" name="confirmPassword" class="form-input" placeholder="Repeat password" autocomplete="new-password" required>
+              </div>
+
+              <div style="display:flex; gap:var(--space-3)">
+                <button type="button" class="btn btn-secondary" id="reg-back-btn" style="flex:1">← Back</button>
+                <button type="submit" class="btn btn-primary" id="register-btn" style="flex:2">
+                  <span class="btn-text">Create Account</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 3: Verification sent -->
+          <div id="reg-step-verify" style="display:none; text-align:center; padding: var(--space-6) 0">
+            <div style="font-size:3rem; margin-bottom:var(--space-4)">📧</div>
+            <h3 style="margin-bottom:var(--space-3)">Check Your Inbox</h3>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); max-width:320px; margin:0 auto var(--space-6)">
+              We've sent a verification link to <strong id="verify-email-display"></strong>.
+              Click it to activate your account, then sign in.
+            </p>
+            <button class="btn btn-secondary btn-sm" id="back-to-login-btn">← Back to Sign In</button>
+          </div>
+        </div>
+
+      </div><!-- /auth-card -->
+
+      <!-- ── FORGOT PASSWORD PANEL (hidden by default) ── -->
+      <div id="forgot-card" class="auth-card" style="display:none">
+        <div style="margin-bottom:var(--space-5)">
+          <h3 style="margin-bottom:var(--space-1)">Reset Password</h3>
+          <p style="font-size:var(--text-sm); color:var(--text-muted)">
+            Enter your email and we'll send you a reset link.
+          </p>
+        </div>
+
+        <form id="forgot-form" novalidate>
+          <div class="form-group">
+            <label class="form-label required" for="forgot-email">Email Address</label>
+            <div class="input-group">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+              <input type="email" id="forgot-email" class="form-input" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="forgot-btn" style="width:100%; margin-bottom:var(--space-4)">
+            <span class="btn-text">Send Reset Link</span>
+          </button>
+          <div style="text-align:center">
+            <a href="#" id="back-to-auth-link" style="font-size:var(--text-sm)">← Back to Sign In</a>
+          </div>
+        </form>
+      </div>
+
+      <p class="terms-text">
+        By continuing, you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </p>
+
+    </div><!-- /auth-form-container -->
+  </div><!-- /auth-form-panel -->
+</div><!-- /auth-page -->
+
+<!-- ════════ SCRIPTS ════════ -->
+<script type="module" src="js/logic.js"></script>
+</body>
+</html>

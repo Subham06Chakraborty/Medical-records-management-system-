@@ -41,6 +41,12 @@
       <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
     </div>
     <div class="grid-2" style="align-items:start">
+      <div class="card" style="grid-column: 1 / -1; margin-bottom: var(--space-6);">
+        <div class="card-header"><div class="card-title">Prescription Volume (Live)</div></div>
+        <div style="height: 300px; width: 100%; position: relative;">
+          <canvas id="pharmacyChart"></canvas>
+        </div>
+      </div>
       <div class="card"><div class="card-header"><div class="card-title">Pending Prescriptions</div><a href="prescriptions.html" class="btn btn-ghost btn-sm">View all</a></div><div id="pending-rx"></div></div>
       <div class="card"><div class="card-header"><div class="card-title">Low Stock Alerts</div><a href="inventory.html" class="btn btn-ghost btn-sm">Manage</a></div><div id="low-stock"></div></div>
       <div class="card"><div class="card-header"><div class="card-title">Recent Dispensed</div><a href="prescriptions.html" class="btn btn-ghost btn-sm">History</a></div><div id="recent-dispensed"></div></div>
@@ -49,6 +55,7 @@
   </main>
 </div>
 <div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="../js/pharmacy/dashboard.js"></script>
 </body>
 </html>

@@ -779,6 +779,32 @@ async function storePrescription(file) {
       );
     }
 
+    // ------------------------------------------
+    // 2.5 Magic Number (File Signature) validation
+    // ------------------------------------------
+    const isValidSignature = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = function(e) {
+        const arr = (new Uint8Array(e.target.result)).subarray(0, 4);
+        let header = "";
+        for (let i = 0; i < arr.length; i++) {
+          header += arr[i].toString(16).toUpperCase();
+        }
+        // JPEG: FFD8FF..., PNG: 89504E47, PDF: 25504446
+        if (header.startsWith("FFD8FF") || header.startsWith("89504E47") || header.startsWith("25504446")) {
+          resolve(true);
+        } else {
+          resolve(false);
+        }
+      };
+      reader.onerror = () => reject(new Error("Error reading file to validate signature."));
+      reader.readAsArrayBuffer(file.slice(0, 4));
+    });
+
+    if (!isValidSignature) {
+      throw new Error("File content does not match allowed types. This file might be corrupted or malicious.");
+    }
+
 
     // ------------------------------------------
     // 3. Maximum original file size = 10 MB

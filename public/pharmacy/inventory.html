@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory — Pharmacy — MediVault</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link">💊 <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Inventory</span>
+      <a href="inventory.html" class="sidebar-link active">📦 <span class="link-text">Stock Management</span></a>
+      <a href="orders.html" class="sidebar-link">🚚 <span class="link-text">Supplier Orders</span></a>
+      <span class="sidebar-section-label">Dispensary</span>
+      <a href="prescriptions.html" class="sidebar-link">📝 <span class="link-text">Prescriptions</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">P</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Pharmacist</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Pharmacy Inventory</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <div><h1 id="dash-title">Inventory</h1><p id="dash-subtitle">Manage medication stock</p></div>
+      <button class="btn btn-primary" id="new-item-btn">➕ Add Medication</button>
+    </div>
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Item Name</th><th>Category</th><th>Stock</th><th>Price (₹)</th></tr></thead>
+          <tbody id="inventory-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="inventory-modal">
+  <div class="modal-content animate-scale">
+    <div class="modal-header"><h3>Add Medication</h3><button class="btn-icon" data-close-modal>×</button></div>
+    <div class="modal-body">
+      <form id="inventory-form">
+        <div class="form-group"><label>Medication Name</label><input type="text" name="itemName" class="form-input" required></div>
+        <div class="form-group"><label>Category</label><input type="text" name="category" class="form-input" required></div>
+        <div style="display:flex;gap:10px;">
+          <div class="form-group" style="flex:1"><label>Stock Quantity</label><input type="number" name="stock" class="form-input" required></div>
+          <div class="form-group" style="flex:1"><label>Price (₹)</label><input type="number" name="price" class="form-input" required></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" data-close-modal>Cancel</button><button class="btn btn-primary" id="save-item-btn">Save Item</button></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script type="module" src="../js/pharmacy/inventory.js"></script>
+</body>
+</html>

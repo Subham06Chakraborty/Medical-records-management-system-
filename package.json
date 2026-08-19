@@ -15,8 +15,7 @@
   ],
   "author": "MediVault Team",
   "license": "MIT",
-  "dependencies": {},
   "devDependencies": {
-    "firebase-tools": "^13.0.0"
+    "firebase-tools": "^15.27.0"
   }
 }

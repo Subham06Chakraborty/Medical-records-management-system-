@@ -49,7 +49,7 @@ export async function registerPatient({firstName, lastName, email, phone, passwo
   const user = credential.user;
 
   // Generate a short, human-readable Patient ID
-  const patientId = generatePatientId();
+  const patientId = await generateUniquePatientId();
 
   // Update display name
   await updateProfile(user, { displayName: `${firstName} ${lastName}` });
@@ -391,5 +391,6 @@ export function getAuthErrorMessage(error) {
     'auth/email-not-verified':      'Please verify your email first.',
     'auth/user-disabled':           'This account has been disabled.',
   };
-  return map[error.code] || error.message || 'An unexpected error occurred.';
+  // Prevent information leakage: never return raw error.message in production
+  return map[error.code] || 'An unexpected error occurred. Please try again later.';
 }

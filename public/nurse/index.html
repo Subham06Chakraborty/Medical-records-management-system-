@@ -1,19 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nurse Dashboard — MediVault</title>
   <meta name="description" content="MediVault Nurse Portal — Ward management, patient vitals and nursing tasks.">
-  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/patient-health.css">
 </head>
 <body>
 <div class="app-shell" id="app-shell">
+  
+  <!-- ════ SIDEBAR ════ -->
   <nav class="sidebar" id="app-sidebar">
     <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
     <div class="sidebar-nav">
       <span class="sidebar-section-label">Overview</span>
-      <a href="index.html" class="sidebar-link active">👩‍⚕️ <span class="link-text">Dashboard</span></a>
+      <a href="index.html" class="sidebar-link active">👩‍⚕️ <span class="link-text">Timeline & Overview</span></a>
       <span class="sidebar-section-label">Ward</span>
       <a href="patients.html" class="sidebar-link">🛏️ <span class="link-text">Ward Patients</span></a>
       <a href="vitals.html" class="sidebar-link">❤️ <span class="link-text">Record Vitals</span></a>
@@ -27,24 +35,179 @@
     </div>
   </nav>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ════ NAVBAR ════ -->
   <header class="navbar">
     <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     <span class="navbar-title">Nurse Dashboard</span>
-    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
-  </header>
-  <main class="main-content">
-    <div class="page-header"><h1 id="dash-title">Nurse Dashboard</h1><p id="dash-subtitle">Ward patients, vitals & tasks</p></div>
-    <div class="grid-stats" id="stats-grid">
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+    <div class="navbar-actions">
+      <div style="position:relative;">
+        <span style="position:absolute; left:10px; top:50%; transform:translateY(-50%);">🔍</span>
+        <input type="text" class="form-input" placeholder="Search patient timeline..." style="padding-left:35px; width:250px; border-radius:var(--radius-full); height:32px;">
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button>
     </div>
-    <div class="grid-2" style="align-items:start">
-      <div class="card"><div class="card-header"><div class="card-title">Assigned Patients</div><a href="patients.html" class="btn btn-ghost btn-sm">View all</a></div><div id="assigned-patients"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title">Pending Tasks</div><a href="tasks.html" class="btn btn-ghost btn-sm">View all</a></div><div id="pending-tasks"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title">Recent Vitals</div><a href="vitals.html" class="btn btn-ghost btn-sm">Record</a></div><div id="recent-vitals"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title">Quick Actions</div></div><div class="flex-col"><a href="patients.html" class="btn btn-primary">🛏️ Ward Patients</a><a href="vitals.html" class="btn btn-secondary">❤️ Record Vitals</a><a href="tasks.html" class="btn btn-secondary">✅ My Tasks</a></div></div>
+  </header>
+
+  <!-- ════ MAIN CONTENT ════ -->
+  <main class="main-content">
+    
+    <div class="timeline-dashboard-layout">
+      <!-- Top Row: Patient Info (Left) and Timeline (Right) -->
+      <div class="timeline-top-row animate-in-1">
+        
+        <!-- Large Horizontal Timeline Card -->
+        <div class="data-card" style="flex:1;">
+          <div class="data-header" style="justify-content:space-between; align-items:center;">
+            <span>Patient History</span>
+            <div style="display:flex; gap:10px; font-size:0.7rem;">
+              <span style="color:#10b981;">● Visits</span>
+              <span style="color:#ef4444;">● Hospitalizations</span>
+              <span style="color:#f59e0b;">● Procedures</span>
+              <span style="color:#eab308;">● Medication</span>
+              <span style="color:#3b82f6;">● Labs</span>
+              <span style="color:#8b5cf6;">● Imaging</span>
+            </div>
+          </div>
+          
+          <div class="horizontal-timeline">
+            <!-- Timeline Item -->
+            <div class="ht-item">
+              <div class="ht-content top" style="border-left:2px solid #10b981;">
+                <div class="ht-title">Cardiology</div>
+                <div class="ht-date">09:24 AM</div>
+              </div>
+              <div class="ht-dot" style="border-color:#10b981;"></div>
+            </div>
+            
+            <!-- Timeline Item -->
+            <div class="ht-item">
+              <div class="ht-dot" style="border-color:#10b981;"></div>
+              <div class="ht-content" style="border-left:2px solid #10b981;">
+                <div class="ht-title">Neurology</div>
+                <div class="ht-date">10:24 AM</div>
+              </div>
+            </div>
+            
+            <!-- Timeline Item -->
+            <div class="ht-item">
+              <div class="ht-content top" style="border-left:2px solid #ef4444;">
+                <div class="ht-title">Heart Surgery</div>
+                <div class="ht-date">11:24 AM</div>
+              </div>
+              <div class="ht-dot" style="border-color:#ef4444;"></div>
+            </div>
+
+            <!-- Timeline Item -->
+            <div class="ht-item">
+              <div class="ht-dot" style="border-color:#eab308;"></div>
+              <div class="ht-content" style="border-left:2px solid #eab308;">
+                <div class="ht-title">2 New Medications</div>
+                <div class="ht-date">12:24 PM</div>
+              </div>
+            </div>
+
+            <!-- Timeline Item -->
+            <div class="ht-item">
+              <div class="ht-content top" style="border-left:2px solid #8b5cf6;">
+                <div class="ht-title">Heart MRI</div>
+                <div class="ht-date">13:24 PM</div>
+              </div>
+              <div class="ht-dot" style="border-color:#8b5cf6;"></div>
+            </div>
+            
+            <!-- Filter Controls -->
+            <div style="position:absolute; right:10px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:5px;">
+              <button class="btn btn-ghost btn-sm" style="font-size:0.7rem; padding:4px;">Years</button>
+              <button class="btn btn-ghost btn-sm" style="font-size:0.7rem; padding:4px;">Months</button>
+              <button class="btn btn-primary btn-sm" style="font-size:0.7rem; padding:4px;">Hours</button>
+            </div>
+          </div>
+          
+          <!-- Timeline Scale -->
+          <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.7rem; margin-top:20px; padding:0 20px; background:rgba(0,0,0,0.2); border-radius:4px;">
+            <span>03.25.20</span><span>03.26.20</span><span>03.27.20</span><span>03.28.20</span><span>03.29.20</span><span>03.30.20</span>
+          </div>
+        </div>
+        
+        <!-- Patient Info Card -->
+        <div class="patient-profile-card" style="margin-bottom:0;">
+          <div class="patient-avatar-large" style="width:60px; height:60px; font-size:1.5rem; margin-bottom:10px;">👤</div>
+          <div class="patient-name" style="font-size:1.2rem;">Prescott MacCaffery</div>
+          <div class="patient-meta" style="margin-bottom:10px;">Male 24</div>
+          
+          <div class="info-list">
+            <div class="info-list-item"><span class="info-list-label">Ward</span><span class="info-list-val">E308</span></div>
+            <div class="info-list-item" style="flex-direction:column; align-items:flex-start;">
+              <span class="info-list-label" style="margin-bottom:4px;">Social History</span>
+              <span class="info-list-val">Alcohol, Tobacco</span>
+            </div>
+            <div class="info-list-item" style="flex-direction:column; align-items:flex-start;">
+              <span class="info-list-label" style="margin-bottom:4px;">Advanced Directive</span>
+              <span class="info-list-val">Do not resuscitate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Diagnosis History & Vitals -->
+      <div class="grid-2 animate-in-2" style="align-items:stretch;">
+        <!-- Diagnosis History -->
+        <div class="data-card">
+          <div class="data-header">Diagnosis History</div>
+          <div style="display:flex; align-items:center; justify-content:space-around; height:200px;">
+            <div style="font-size:0.8rem; color:var(--text-muted); display:flex; flex-direction:column; gap:10px;">
+              <span style="color:#fff; font-weight:600;">2026</span>
+              <span>2025</span>
+              <span>2024</span>
+              <span>2023</span>
+            </div>
+            <div style="position:relative; width:100px; height:100%;">
+              <svg class="svg-body" viewBox="0 0 200 500" xmlns="http://www.w3.org/2000/svg" style="height:100%; margin:0 auto; display:block;">
+                <path d="M100 20 C110 20 120 30 120 45 C120 60 110 70 100 70 C90 70 80 60 80 45 C80 30 90 20 100 20 Z" />
+                <path d="M100 75 C115 75 140 85 145 100 L160 220 C162 230 155 240 145 240 C135 240 130 230 128 220 L120 160 L120 250 C120 260 125 350 125 450 C125 465 115 470 105 470 C95 470 95 455 95 440 L95 280 L105 280 L105 440 C105 455 105 470 95 470 C85 470 75 465 75 450 C75 350 80 260 80 250 L80 160 L72 220 C70 230 65 240 55 240 C45 240 38 230 40 220 L55 100 C60 85 85 75 100 75 Z" />
+              </svg>
+              <!-- Calcium Serum issue on Leg -->
+              <div class="pulse-point blue" style="top: 80%; left: 35%;">
+                <div class="problem-label" style="border-left: 2px solid #3b82f6;">Calcium serum</div>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;">
+              <span class="badge badge-success" style="font-size:0.7rem;">Muscular</span><br>
+              <span style="color:var(--text-muted);">Visit: Neurology</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vitals -->
+        <div class="data-card">
+          <div class="data-header">Vital Signs</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-4); margin-top:20px;">
+            
+            <div style="border:1px solid var(--surface-border); border-radius:var(--radius-md); padding:var(--space-3); background:rgba(16,185,129,0.05);">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Heart Rate</div>
+              <div id="nurse-hr" style="font-size:1.5rem; font-weight:700; color:#10b981;">89 <span style="font-size:0.8rem; font-weight:normal;">bpm</span></div>
+            </div>
+            
+            <div style="border:1px solid var(--surface-border); border-radius:var(--radius-md); padding:var(--space-3); background:rgba(239,68,68,0.05);">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Pressure</div>
+              <div id="nurse-bp" style="font-size:1.5rem; font-weight:700; color:#ef4444;">100/67 <span style="font-size:0.8rem; font-weight:normal;">mmHg</span></div>
+            </div>
+
+            <div style="border:1px solid var(--surface-border); border-radius:var(--radius-md); padding:var(--space-3); background:rgba(59,130,246,0.05);">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Oxygen</div>
+              <div id="nurse-o2" style="font-size:1.5rem; font-weight:700; color:#3b82f6;">98 <span style="font-size:0.8rem; font-weight:normal;">%</span></div>
+            </div>
+
+            <div style="border:1px solid var(--surface-border); border-radius:var(--radius-md); padding:var(--space-3); background:rgba(245,158,11,0.05);">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:5px;">Temperature</div>
+              <div style="font-size:1.5rem; font-weight:700; color:#f59e0b;">36.7 <span style="font-size:0.8rem; font-weight:normal;">°C</span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
     </div>
   </main>
 </div>

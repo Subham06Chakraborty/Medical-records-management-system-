@@ -27,7 +27,7 @@ async function loadTests() {
   const tbody = document.getElementById('tests-tbody');
   renderTableSkeleton(tbody, 6);
   try {
-    const tests = await queryCollection('labRequests', {
+    const tests = await queryCollection('test_requests', {
       filters: [{ field: 'doctorId', op: '==', value: currentUser.uid }],
       orderField: 'createdAt', orderDir: 'desc', limitCount: 100,
     });
@@ -66,7 +66,7 @@ async function saveTestRequest() {
   const btn = document.getElementById('save-test-btn');
   btn.disabled = true;
   try {
-    await createDoc('labRequests', data);
+    await createDoc('test_requests', data);
     toast.success('Test request sent!', 'The patient will be notified.');
     closeModal('test-modal');
     await loadTests();
@@ -79,7 +79,7 @@ window.cancelTest = async (id) => {
   const ok = await confirmDialog({ title: 'Cancel Test Request', message: 'Cancel this test request?', confirmLabel: 'Cancel Request', variant: 'danger' });
   if (!ok) return;
   try {
-    await updateDocument('labRequests', id, { status: 'cancelled' });
+    await updateDocument('test_requests', id, { status: 'cancelled' });
     toast.success('Request cancelled');
     await loadTests();
   } catch (err) { toast.error('Error', err.message); }

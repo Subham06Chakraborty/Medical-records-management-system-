@@ -4,6 +4,7 @@ import { initAnimations } from '../animations.js';
  */
 import { initRouteGuard } from '../router.js';
 import { logout } from '../auth.js';
+import { sanitizeData } from '../api.js';
 import { db } from '../firebase.js';
 import { collection, query, where, orderBy, limit, getDocs, getCountFromServer, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
@@ -14,12 +15,12 @@ document.getElementById('sidebar-username').textContent = userData?.displayName 
 document.getElementById('dash-subtitle').textContent = `Welcome back, ${userData?.firstName || 'Receptionist'}`;
 document.getElementById('logout-btn').addEventListener('click', async () => { await logout(); window.location.replace('/index.html'); });
 
-const todayStart = Timestamp.fromDate(new Date(new Date().setHours(0,0,0,0)));
+const todayStr = new Date().toISOString().split('T')[0];
 
 async function loadStats() {
   try {
     const [apptSnap, patientSnap, queueSnap] = await Promise.all([
-      getCountFromServer(query(collection(db, 'appointments'), where('date', '>=', todayStart))),
+      getCountFromServer(query(collection(db, 'appointments'), where('date', '==', todayStr))),
       getCountFromServer(collection(db, 'patients')),
       getCountFromServer(query(collection(db, 'queue'), where('status', '==', 'waiting'))),
     ]);
@@ -34,12 +35,12 @@ async function loadStats() {
 
 async function loadAppointments() {
   try {
-    const snap = await getDocs(query(collection(db, 'appointments'), where('date', '>=', todayStart), orderBy('date', 'asc'), limit(5)));
+    const snap = await getDocs(query(collection(db, 'appointments'), where('date', '==', todayStr), orderBy('time', 'asc'), limit(5)));
     const el = document.getElementById('todays-appointments');
     if (snap.empty) { el.innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No appointments today.</p>'; return; }
     el.innerHTML = snap.docs.map(d => {
-      const a = d.data();
-      return `<div class="list-item"><div class="list-item-avatar">📅</div><div class="list-item-content"><div class="list-item-title">${a.patientName || 'Patient'}</div><div class="list-item-subtitle">Dr. ${a.doctorName || '—'}</div></div><span class="badge badge-primary">${a.status || 'Booked'}</span></div>`;
+      const a = sanitizeData(d.data());
+      return `<div class="list-item"><div class="list-item-avatar">📅</div><div class="list-item-content"><div class="list-item-title">${a.patientName || 'Patient'}</div><div class="list-item-subtitle">Dr. ${a.doctorId || '—'}</div></div><span class="badge badge-primary">${a.status || 'Booked'}</span></div>`;
     }).join('');
   } catch (err) { console.error(err); }
 }
@@ -50,7 +51,7 @@ async function loadQueue() {
     const el = document.getElementById('live-queue');
     if (snap.empty) { el.innerHTML = '<p class="text-muted" style="padding:var(--space-4)">Queue is empty.</p>'; return; }
     el.innerHTML = snap.docs.map((d, i) => {
-      const q = d.data();
+      const q = sanitizeData(d.data());
       return `<div class="list-item"><div class="list-item-avatar">${i + 1}</div><div class="list-item-content"><div class="list-item-title">${q.patientName || 'Patient'}</div><div class="list-item-subtitle">${q.purpose || 'General'}</div></div><span class="badge badge-warning">Waiting</span></div>`;
     }).join('');
   } catch (err) { console.error(err); }

@@ -160,14 +160,18 @@ export function initPageTransitions() {
     const href = link.getAttribute('href');
     // Skip external, anchor, JS links
     if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('javascript')) return;
-    // Skip if modifier key held
+    // Skip if modifier key held (Ctrl/Cmd/Shift click for new tabs)
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    // Skip if link explicitly asks for new tab
+    if (link.getAttribute('target') === '_blank') return;
 
     e.preventDefault();
     document.body.classList.add('transitioning');
 
     setTimeout(() => {
-      window.location.href = href;
+      // Use link.href (the browser-resolved absolute URL) instead of the raw attribute.
+      // This prevents 404s when the current URL lacks a trailing slash (e.g. /doctor instead of /doctor/)
+      window.location.href = link.href;
     }, 250);
   });
 }
@@ -213,6 +217,20 @@ export function typeWriter(el, text, speed = 28) {
   }, speed);
 }
 
+/**
+ * Inject the new global aesthetic effects into existing dashboards.
+ */
+export function initPremiumEffects() {
+  document.querySelectorAll('.card, .stat-card, .btn').forEach(el => {
+    el.classList.add('hover-lift-glow');
+  });
+  
+  const mainContent = document.querySelector('.main-content');
+  if (mainContent) {
+    mainContent.classList.add('page-transition-fade');
+  }
+}
+
 /* ── 8. Auto-Init Everything ─────────────────────────────── */
 
 /**
@@ -234,5 +252,6 @@ export function initAnimations(role) {
     initRipples();
     initPageTransitions();
     initSidebarToggle();
+    initPremiumEffects();
   });
 }

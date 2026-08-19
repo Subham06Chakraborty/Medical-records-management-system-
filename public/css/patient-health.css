@@ -1,0 +1,197 @@
+/* Health Monitor & Timeline Dashboard Styles */
+
+/* ── Health Monitor Layout ── */
+.health-monitor-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-6);
+  min-height: calc(100vh - 120px);
+}
+@media (max-width: 1200px) {
+  .health-monitor-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Timeline Layout ── */
+.timeline-dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+.timeline-top-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Common Components ── */
+.patient-profile-card {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+.patient-avatar-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid #3b82f6;
+  margin: 0 auto var(--space-4);
+  background: rgba(59, 130, 246, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+.patient-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+.patient-meta { font-size: var(--text-sm); color: var(--text-muted); margin-bottom: var(--space-6); }
+
+.info-list { text-align: left; font-size: var(--text-sm); }
+.info-list-item { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding: var(--space-2) 0; }
+.info-list-label { color: var(--text-muted); }
+.info-list-val { font-weight: 500; }
+
+.data-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.data-header {
+  font-weight: 600;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── Vitals & Body Map ── */
+.center-panel {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: var(--space-6);
+}
+@media (max-width: 768px) {
+  .center-panel { grid-template-columns: 1fr; }
+}
+
+.vitals-col { display: flex; flex-direction: column; gap: var(--space-4); }
+.vital-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+.vital-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-2); }
+.vital-value { font-size: 1.5rem; font-weight: 600; display: flex; align-items: baseline; gap: 4px; }
+.vital-unit { font-size: var(--text-xs); color: var(--text-muted); font-weight: 400; }
+
+.body-map-container {
+  background: radial-gradient(circle at center, rgba(59,130,246,0.1) 0%, transparent 60%);
+  border-radius: var(--radius-2xl);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+.svg-body {
+  height: 90%;
+  max-height: 600px;
+  width: auto;
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 1px;
+  filter: drop-shadow(0 0 20px rgba(59,130,246,0.2));
+}
+
+.pulse-point {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ef4444;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: pulse-red 2s infinite;
+}
+.pulse-point.blue { background: #3b82f6; box-shadow: 0 0 0 rgba(59, 130, 246, 0.7); animation: pulse-blue 2s infinite; }
+.pulse-point.amber { background: #f59e0b; box-shadow: 0 0 0 rgba(245, 158, 11, 0.7); animation: pulse-amber 2s infinite; }
+
+@keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+@keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
+@keyframes pulse-amber { 0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } }
+
+.problem-label {
+  position: absolute;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid var(--surface-border);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(15px, -50%);
+  opacity: 0.8;
+}
+
+/* ── Horizontal Timeline (Photo 3) ── */
+.horizontal-timeline {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: var(--space-6) 0;
+  position: relative;
+}
+.horizontal-timeline::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.05);
+  z-index: 0;
+}
+.ht-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+}
+.ht-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface-bg);
+  border: 2px solid #3b82f6;
+  margin-bottom: var(--space-2);
+}
+.ht-content {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: var(--text-xs);
+  margin-top: 10px;
+}
+.ht-content.top {
+  margin-top: 0;
+  margin-bottom: 25px;
+  position: absolute;
+  bottom: 100%;
+}
+.ht-title { font-weight: 600; color: #fff; margin-bottom: 2px; }
+.ht-date { color: var(--text-muted); }
+
+/* Vertical Timeline (Small) */
+.timeline-item { display: flex; gap: var(--space-3); margin-bottom: var(--space-3); position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: 3px; top: 16px; bottom: -12px; width: 2px; background: rgba(255,255,255,0.05); }
+.timeline-item:last-child::before { display: none; }
+.timeline-dot { width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; margin-top: 6px; position: relative; z-index: 1; }
