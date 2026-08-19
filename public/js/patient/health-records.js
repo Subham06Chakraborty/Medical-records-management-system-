@@ -24,28 +24,218 @@ async function init() {
 }
 
 async function loadHealthRecords() {
-  const tbody = document.getElementById('records-tbody');
-  renderTableSkeleton(tbody, 5);
+  const container = document.getElementById('records-timeline');
+
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="records-loading">
+      Loading health records...
+    </div>
+  `;
+
   try {
     const records = await queryCollection('consultations', {
-      filters:    [{ field: 'patientId', op: '==', value: currentUser.uid }],
-      orderField: 'createdAt', orderDir: 'desc', limitCount: 100,
+      filters: [
+        {
+          field: 'patientId',
+          op: '==',
+          value: currentUser.uid
+        }
+      ],
+      orderField: 'createdAt',
+      orderDir: 'desc',
+      limitCount: 100,
     });
+
     if (!records.length) {
-      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-title">No health records yet</div><p class="empty-state-text">Your health records from consultations will appear here.</p></div></td></tr>`;
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">📋</div>
+
+          <div class="empty-state-title">
+            No health records yet
+          </div>
+
+          <p class="empty-state-text">
+            Your health records from consultations will appear here.
+          </p>
+        </div>
+      `;
+
       return;
     }
-    tbody.innerHTML = records.map(r => `
-      <tr>
-        <td>${formatDate(r.createdAt)}</td>
-        <td><strong>${r.doctorName || '—'}</strong></td>
-        <td>${r.diagnosis || '—'}</td>
-        <td>${r.treatment || '—'}</td>
-        <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.notes || '—'}</td>
-      </tr>
-    `).join('');
+
+    container.innerHTML = records.map(record => {
+
+      const doctorName = record.doctorName || 'Doctor';
+
+      // Create initials from doctor's name
+      const doctorInitials = doctorName
+        .replace(/^Dr\.?\s*/i, '')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(name => name.charAt(0).toUpperCase())
+        .join('') || 'DR';
+
+      const date = record.createdAt
+        ? formatDate(record.createdAt)
+        : 'Date unavailable';
+
+      const status = record.status || 'draft';
+
+      return `
+        <div class="record-card">
+
+          <!-- Header -->
+          <div class="record-card-header">
+
+            <div class="record-type">
+
+              <div class="record-type-icon consultation">
+                🩺
+              </div>
+
+              <div>
+                <span class="record-type-label">
+                  Consultation
+                </span>
+
+                <h3>
+                  ${record.diagnosis || 'Medical Consultation'}
+                </h3>
+              </div>
+
+            </div>
+
+
+            <span class="record-status ${
+              status === 'finalized'
+                ? 'completed'
+                : 'available'
+            }">
+              ${
+                status === 'finalized'
+                  ? 'Completed'
+                  : status
+              }
+            </span>
+
+          </div>
+
+
+          <!-- Doctor + Date -->
+          <div class="record-doctor">
+
+            <div class="doctor-avatar">
+              ${doctorInitials}
+            </div>
+
+            <div>
+              <strong>
+                ${doctorName}
+              </strong>
+
+              <span>
+                Consultation • ${date}
+              </span>
+            </div>
+
+          </div>
+
+
+          <!-- Medical Information -->
+          <div class="record-information">
+
+            <div class="info-item">
+
+              <span>
+                Diagnosis
+              </span>
+
+              <strong>
+                ${record.diagnosis || '—'}
+              </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+              <span>
+                Treatment
+              </span>
+
+              <strong>
+                ${record.treatment || '—'}
+              </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+              <span>
+                Doctor Notes
+              </span>
+
+              <strong>
+                ${record.notes || 'No additional notes'}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- Footer -->
+          <div class="record-card-footer">
+
+            <div class="record-date">
+              ${date}
+            </div>
+
+            <button
+              type="button"
+              class="view-record"
+              data-record-id="${record.id}"
+            >
+              View Details
+              <span>→</span>
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join('');
+
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Could not load records.</td></tr>`;
+
+    console.error(
+      'Could not load health records:',
+      err
+    );
+
+    container.innerHTML = `
+      <div class="empty-state">
+
+        <div class="empty-state-icon">
+          ⚠️
+        </div>
+
+        <div class="empty-state-title">
+          Could not load health records
+        </div>
+
+        <p class="empty-state-text">
+          Please try again later.
+        </p>
+
+      </div>
+    `;
   }
 }
 
@@ -74,6 +264,7 @@ async function loadConsultations() {
     `).join('');
   } catch (err) {
     container.innerHTML = `<p style="color:var(--text-muted)">Could not load consultations.</p>`;
+    console.log(err);
   }
 }
 

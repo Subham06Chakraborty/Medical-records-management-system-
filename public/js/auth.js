@@ -48,6 +48,9 @@ export async function registerPatient({firstName, lastName, email, phone, passwo
   const credential = await createUserWithEmailAndPassword(auth, email, password);
   const user = credential.user;
 
+  // Generate a short, human-readable Patient ID
+  const patientId = generatePatientId();
+
   // Update display name
   await updateProfile(user, { displayName: `${firstName} ${lastName}` });
 
@@ -59,6 +62,7 @@ export async function registerPatient({firstName, lastName, email, phone, passwo
   // /users/{uid} — role document
   await setDoc(doc(db, 'users', user.uid), {
     uid:       user.uid,
+    patient_UserId: patientId,
     email:     email.toLowerCase(),
     role:      'patient',
     firstName,
@@ -71,6 +75,7 @@ export async function registerPatient({firstName, lastName, email, phone, passwo
   // /patients/{uid} — patient profile document
   await setDoc(doc(db, 'patients', user.uid), {
     uid:   user.uid,
+    patient_UserId: patientId,
     email: email.toLowerCase(),
     profile: {
       firstName,
@@ -106,6 +111,32 @@ export async function registerPatient({firstName, lastName, email, phone, passwo
   });
 
   return user;
+}
+
+async function generateUniquePatientId() {
+
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  while (true) {
+
+    let id = '';
+
+    for (let i = 0; i < 6; i++) {
+      id += chars.charAt(
+        Math.floor(Math.random() * chars.length)
+      );
+    }
+
+    const patientId = `MV-${id}`;
+
+    const existing = await getDoc(
+      doc(db, 'patientIds', patientId)
+    );
+
+    if (!existing.exists()) {
+      return patientId;
+    }
+  }
 }
 
 /**

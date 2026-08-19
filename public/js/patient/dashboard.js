@@ -28,12 +28,35 @@ async function init() {
 
 function setGreeting() {
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
+  const greeting =
+    hour < 12
+      ? 'Good morning'
+      : hour < 17
+        ? 'Good afternoon'
+        : 'Good evening';
+
   const name = userData.firstName || 'there';
+
   const el = document.getElementById('page-greeting');
-  if (el) el.textContent = `${greeting}, ${name} 👋`;
+
+  if (el) {
+    el.textContent = `${greeting}, ${name} 👋`;
+  }
+
   const title = document.getElementById('dash-title');
-  if (title) title.textContent = `Welcome back, ${name}`;
+
+  if (title) {
+    title.textContent = `Welcome back, ${name}`;
+  }
+
+  // Show Patient ID
+  const patientIdEl = document.getElementById('patient-id');
+
+  if (patientIdEl) {
+    patientIdEl.textContent =
+      userData.patient_UserId || 'Not assigned';
+  }
 }
 
 async function loadStats() {
@@ -106,6 +129,7 @@ async function loadUpcomingAppointments() {
     `).join('');
   } catch (err) {
     container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load appointments.</p>';
+    console.log(err);
   }
 }
 
@@ -135,6 +159,7 @@ async function loadRecentPrescriptions() {
     `).join('');
   } catch (err) {
     container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load prescriptions.</p>';
+    console.log(err);
   }
 }
 
@@ -162,6 +187,7 @@ async function loadRecentNotifications() {
     `).join('');
   } catch (err) {
     container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm);padding:var(--space-4)">Could not load notifications.</p>';
+    console.log(err);
   }
 }
 

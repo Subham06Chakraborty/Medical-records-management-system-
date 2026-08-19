@@ -51,6 +51,7 @@ async function loadStats() {
     `;
   } catch (err) {
     grid.innerHTML = '<p style="color:var(--text-muted)">Could not load stats.</p>';
+    console.log(err);
   }
 }
 
@@ -73,7 +74,7 @@ async function loadTodaysAppointments() {
         ${statusBadge(a.status)}
       </div>
     `).join('');
-  } catch { container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load.</p>'; }
+  } catch { container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load.</p>'; console.log(err); }
 }
 
 async function loadPendingRequests() {
@@ -90,7 +91,7 @@ async function loadPendingRequests() {
         <a href="appointments.html" class="btn btn-primary btn-xs">Review</a>
       </div>
     `).join('');
-  } catch { container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load.</p>'; }
+  } catch { container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load.</p>'; console.log(err); }
 }
 
 async function loadRecentPatients() {
@@ -110,7 +111,7 @@ async function loadRecentPatients() {
         <a href="patients.html" class="btn btn-ghost btn-xs">View</a>
       </div>
     `).join('');
-  } catch { container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load.</p>'; }
+  } catch { container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load.</p>'; console.log(err); }
 }
 
 init();

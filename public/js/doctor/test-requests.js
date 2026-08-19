@@ -47,6 +47,7 @@ async function loadTests() {
     `).join('');
   } catch (err) {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Could not load test requests.</td></tr>`;
+    console.log(err);
   }
 }
 

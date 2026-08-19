@@ -78,6 +78,7 @@ async function loadReports() {
     container.innerHTML = pendingHTML + reportsHTML;
   } catch (err) {
     container.innerHTML = `<p style="color:var(--text-muted)">Could not load reports.</p>`;
+    console.log(err);
   }
 }
 
