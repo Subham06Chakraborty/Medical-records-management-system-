@@ -5,3 +5,10 @@ npm-debug.log*
 .DS_Store
 uploads/*
 !uploads/.gitkeep
+
+# ─── Sensitive Config Files (NEVER commit — local only) ───────
+# Copy config.example.js → config.js and fill in real values
+# Copy firebase.example.js → firebase.js and fill in real values
+public/js/config.js
+public/js/firebase.js
+

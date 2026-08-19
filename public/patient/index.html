@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/patient-health.css">
 </head>
 <body>
 
@@ -53,7 +55,7 @@
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
     </button>
-    <span class="navbar-title" id="page-greeting">Good morning 👋</span>
+    <span class="navbar-title" id="page-greeting">Health Monitor 👋</span>
     <span class="navbar-title" id="patient-id"></span>
     <div class="navbar-actions">
       <a href="notifications.html" class="btn btn-icon btn-ghost" aria-label="Notifications">
@@ -68,89 +70,114 @@
 
   <!-- ════ MAIN CONTENT ════ -->
   <main class="main-content" id="main-content" role="main">
-
-    <div class="page-header">
-      <h1 id="dash-title">Patient Dashboard</h1>
-      <p id="dash-subtitle">Here's your health summary</p>
-    </div>
-
-    <!-- ── Stat Cards ── -->
-    <div class="grid-stats" id="stats-grid">
-      <!-- Skeleton -->
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
-    </div>
-
-    <!-- ── Two-column layout ── -->
-    <div class="grid-2" style="align-items:start">
-
-      <!-- Upcoming Appointments -->
-      <div class="card section">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Upcoming Appointments</div>
-            <div class="card-subtitle">Your next scheduled visits</div>
+    <div class="health-monitor-layout">
+      
+      <!-- LEFT COLUMN -->
+      <div class="animate-in-1">
+        <div class="patient-profile-card">
+          <div class="patient-avatar-large">👤</div>
+          <div class="patient-name" id="profile-name">Loading...</div>
+          <div class="patient-meta" id="profile-meta">--</div>
+          
+          <div class="info-list">
+            <div class="info-list-item"><span class="info-list-label">ID</span><span class="info-list-val" id="profile-id">--</span></div>
+            <div class="info-list-item"><span class="info-list-label">Blood Type</span><span class="info-list-val" style="color:#ef4444;" id="profile-blood">--</span></div>
+            <div class="info-list-item"><span class="info-list-label">Insurance</span><span class="info-list-val" style="color:#3b82f6;">Aetna #3252</span></div>
           </div>
-          <a href="appointments.html" class="btn btn-ghost btn-sm">View all</a>
         </div>
-        <div class="card-body" id="upcoming-appointments">
-          <div class="skeleton skeleton-text"></div>
-          <div class="skeleton skeleton-text" style="width:80%"></div>
-          <div class="skeleton skeleton-text" style="width:60%"></div>
-        </div>
-      </div>
 
-      <!-- Recent Prescriptions -->
-      <div class="card section">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Recent Prescriptions</div>
-            <div class="card-subtitle">Latest medications from your doctors</div>
+        <div class="data-card">
+          <div class="data-header">Allergies <span style="color:#3b82f6;">+</span></div>
+          <div style="font-size:var(--text-sm);">
+            <div style="margin-bottom:8px;">⚠️ Penicillin <span class="badge badge-warning" style="font-size:0.6rem; margin-left:4px;">Severe</span></div>
+            <div>⚠️ Gluten <span class="badge badge-neutral" style="font-size:0.6rem; margin-left:4px;">Mild</span></div>
           </div>
-          <a href="prescriptions.html" class="btn btn-ghost btn-sm">View all</a>
         </div>
-        <div class="card-body" id="recent-prescriptions">
-          <div class="skeleton skeleton-text"></div>
-          <div class="skeleton skeleton-text" style="width:80%"></div>
-        </div>
-      </div>
 
-      <!-- Recent Notifications -->
-      <div class="card section">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Notifications</div>
+        <div class="data-card">
+          <div class="data-header">Current Medications <span style="color:#3b82f6;">+</span></div>
+          <div class="flex-col" style="gap:var(--space-3); font-size:var(--text-sm);">
+            <div style="display:flex; align-items:center; gap:var(--space-2);">
+              <span style="font-size:1.2rem;">💊</span>
+              <div><div style="font-weight:500;">Enteric Coated Aspirin</div><div style="font-size:var(--text-xs); color:var(--text-muted);">350mg • 1x Day</div></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:var(--space-2);">
+              <span style="font-size:1.2rem;">💊</span>
+              <div><div style="font-weight:500;">Tylenol Acetaminophen</div><div style="font-size:var(--text-xs); color:var(--text-muted);">250mg • PRN</div></div>
+            </div>
           </div>
-          <a href="notifications.html" class="btn btn-ghost btn-sm">See all</a>
-        </div>
-        <div id="recent-notifications">
-          <div class="skeleton skeleton-text"></div>
-          <div class="skeleton skeleton-text" style="width:70%"></div>
         </div>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="card section">
-        <div class="card-header">
-          <div class="card-title">Quick Actions</div>
+      <!-- CENTER COLUMN -->
+      <div class="center-panel animate-in-2">
+        <!-- Vitals Column -->
+        <div class="vitals-col">
+          <div class="vital-card">
+            <div class="vital-header">
+              <span style="font-size:var(--text-sm); color:var(--text-muted);">Weight</span>
+              <span class="vital-value" id="val-weight">-- <span class="vital-unit">lbs</span></span>
+            </div>
+            <div style="height:40px; position:relative;"><canvas id="chart-weight"></canvas></div>
+          </div>
+          
+          <div class="vital-card">
+            <div class="vital-header">
+              <span style="font-size:var(--text-sm); color:var(--text-muted);">Temperature</span>
+              <span class="vital-value" id="val-temp">-- <span class="vital-unit">°F</span></span>
+            </div>
+            <div style="height:40px; position:relative;"><canvas id="chart-temp"></canvas></div>
+          </div>
+
+          <div class="vital-card">
+            <div class="vital-header">
+              <span style="font-size:var(--text-sm); color:var(--text-muted);">Heart Rate</span>
+              <span class="vital-value" style="color:#ef4444;" id="val-hr">-- <span class="vital-unit">bpm</span></span>
+            </div>
+            <div style="height:40px; position:relative;"><canvas id="chart-hr"></canvas></div>
+          </div>
+
+          <div class="vital-card">
+            <div class="vital-header">
+              <span style="font-size:var(--text-sm); color:var(--text-muted);">Blood Pressure</span>
+              <span class="vital-value" id="val-bp">-- <span class="vital-unit">mmHg</span></span>
+            </div>
+            <div style="height:40px; position:relative;"><canvas id="chart-bp"></canvas></div>
+          </div>
+          
+          <div class="vital-card">
+            <div class="vital-header">
+              <span style="font-size:var(--text-sm); color:var(--text-muted);">Oxygen Saturation</span>
+              <span class="vital-value" style="color:#10b981;" id="val-o2">-- <span class="vital-unit">%</span></span>
+            </div>
+            <div style="height:40px; position:relative;"><canvas id="chart-o2"></canvas></div>
+          </div>
         </div>
-        <div class="flex-col">
-          <a href="appointments.html" class="btn btn-primary">📅 Book Appointment</a>
-          <a href="reports.html"      class="btn btn-secondary">📄 View Lab Reports</a>
-          <a href="emergency.html"    class="btn btn-secondary">⚡ Emergency Card</a>
-          <a href="profile.html"      class="btn btn-secondary">👤 Update Profile</a>
+
+        <!-- 3D/SVG Body Map -->
+        <div class="body-map-container" id="body-map">
+          <svg class="svg-body" viewBox="0 0 200 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 20 C110 20 120 30 120 45 C120 60 110 70 100 70 C90 70 80 60 80 45 C80 30 90 20 100 20 Z" />
+            <path d="M100 75 C115 75 140 85 145 100 L160 220 C162 230 155 240 145 240 C135 240 130 230 128 220 L120 160 L120 250 C120 260 125 350 125 450 C125 465 115 470 105 470 C95 470 95 455 95 440 L95 280 L105 280 L105 440 C105 455 105 470 95 470 C85 470 75 465 75 450 C75 350 80 260 80 250 L80 160 L72 220 C70 230 65 240 55 240 C45 240 38 230 40 220 L55 100 C60 85 85 75 100 75 Z" />
+          </svg>
+          <div class="pulse-point red" style="top: 10%; left: 54%;">
+            <div class="problem-label" style="border-left: 2px solid #ef4444;">Migraine history</div>
+          </div>
+          <div class="pulse-point amber" style="top: 25%; left: 51%;">
+            <div class="problem-label" style="border-left: 2px solid #f59e0b;">Asthma</div>
+          </div>
+          <div class="pulse-point blue" style="top: 40%; left: 35%;">
+            <div class="problem-label" style="border-left: 2px solid #3b82f6;">Hypertension</div>
+          </div>
         </div>
       </div>
 
     </div>
-
   </main>
 </div>
 
 <div id="toast-container"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="../js/patient/dashboard.js"></script>
 </body>
 </html>

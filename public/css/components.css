@@ -998,3 +998,49 @@ td strong, td .text-primary {
 .skeleton-text { height: 14px; margin-bottom: 8px; }
 .skeleton-title { height: 22px; width: 60%; margin-bottom: 12px; }
 .skeleton-avatar { border-radius: 50%; width: 40px; height: 40px; }
+
+/* ════════════════════════════════════════════════════════════
+   FLOATING ACTION BUTTON (FAB)
+   ════════════════════════════════════════════════════════════ */
+.fab {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--role-gradient, var(--gradient-brand));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px var(--role-glow, rgba(70,130,220,0.4));
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-out);
+  z-index: 99;
+  cursor: pointer;
+  border: none;
+}
+
+.fab:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 30px var(--role-glow, rgba(70,130,220,0.6));
+}
+
+.fab:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* ════════════════════════════════════════════════════════════
+   INTERACTIVE BADGES
+   ════════════════════════════════════════════════════════════ */
+.badge-interactive {
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s, background 0.2s;
+}
+
+.badge-interactive:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+  box-shadow: 0 4px 12px var(--role-glow, rgba(70,130,220,0.2));
+}

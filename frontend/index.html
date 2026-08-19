@@ -1,0 +1,1038 @@
+Library
+/
+index.html
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="MediVault - Your medical history, securely connected.">
+
+    <title>MediVault | Your Medical History, Securely Connected</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <span>+</span>
+        </div>
+
+        <div class="logo-text">
+            <h2>MediVault</h2>
+            <p>Medical Records. Reimagined.</p>
+        </div>
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="#home">Home</a>
+
+        <a href="#features">Features</a>
+
+        <a href="#how-it-works">How It Works</a>
+
+        <a href="#security">Security</a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+        <!-- Patient / Doctor Login Switch -->
+        <div class="role-switch" aria-label="Choose login type">
+            <button type="button"
+                    class="role-option active"
+                    id="patientRoleBtn"
+                    onclick="switchLoginRole('patient')">
+                Patient
+            </button>
+            <button type="button"
+                    class="role-option"
+                    id="doctorRoleBtn"
+                    onclick="switchLoginRole('doctor')">
+                Doctor
+            </button>
+        </div>
+
+        <button class="login-btn"
+                id="roleLoginBtn"
+                onclick="goToLogin()">
+            Patient Login
+        </button>
+
+        <button class="nav-cta"
+                onclick="window.location.href='patient-login.html'">
+            Get Started
+        </button>
+
+    </div>
+
+
+    <button class="menu-btn"
+            onclick="toggleMenu()">
+
+        ☰
+
+    </button>
+
+    <!-- Mobile Patient / Doctor Login Switch -->
+    <div class="mobile-role-switch" id="mobileRoleSwitch">
+        <button type="button"
+                class="role-option active"
+                id="mobilePatientRoleBtn"
+                onclick="switchLoginRole('patient')">
+            Patient Login
+        </button>
+        <button type="button"
+                class="role-option"
+                id="mobileDoctorRoleBtn"
+                onclick="switchLoginRole('doctor')">
+            Doctor Login
+        </button>
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-background"></div>
+
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+
+            SMARTER HEALTHCARE
+        </div>
+
+
+        <h1>
+
+            Your Medical History.
+
+            <span>Secured.</span>
+
+            Connected.
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            MediVault brings your medical records, reports,
+            prescriptions and health history together in one
+            secure digital vault — giving you and your doctors
+            the information you need, when you need it.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn"
+                    onclick="window.location.href='patient-login.html'">
+
+                Get Started
+
+                <span>→</span>
+
+            </button>
+
+
+            <button class="secondary-btn"
+                    onclick="scrollToFeatures()">
+
+                Explore Features
+
+                <span>↓</span>
+
+            </button>
+
+        </div>
+
+
+        <div class="hero-trust">
+
+            <div class="trust-item">
+
+                <div class="trust-icon">
+                    ✓
+                </div>
+
+                <span>Secure Records</span>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-icon">
+                    ✦
+                </div>
+
+                <span>AI Assisted</span>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-icon">
+                    ♡
+                </div>
+
+                <span>Doctor Connected</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         HERO MEDICAL CARD
+    ========================= -->
+
+    <div class="hero-visual">
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+
+        <div class="medical-card">
+
+            <div class="card-top">
+
+                <div>
+
+                    <span class="small-label">
+                        MEDICAL PROFILE
+                    </span>
+
+                    <h3>
+                        Patient Overview
+                    </h3>
+
+                </div>
+
+
+                <div class="secure-badge">
+                    🔒 Secure
+                </div>
+
+            </div>
+
+
+            <div class="patient-info">
+
+                <div class="patient-avatar">
+                    MV
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        Your Health Vault
+                    </h4>
+
+                    <p>
+                        Complete medical history
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="health-stats">
+
+                <div class="health-stat">
+
+                    <span>Records</span>
+
+                    <strong>24</strong>
+
+                </div>
+
+
+                <div class="health-stat">
+
+                    <span>Reports</span>
+
+                    <strong>12</strong>
+
+                </div>
+
+
+                <div class="health-stat">
+
+                    <span>Prescriptions</span>
+
+                    <strong>08</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="timeline-line"></div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <strong>
+                            Blood Test
+                        </strong>
+
+                        <small>
+                            Laboratory Report • May 2026
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <strong>
+                            Doctor Consultation
+                        </strong>
+
+                        <small>
+                            Cardiology • April 2026
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div>
+
+                        <strong>
+                            Prescription Added
+                        </strong>
+
+                        <small>
+                            Medication • March 2026
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TRUST BAR
+========================= -->
+
+<section class="trust-bar">
+
+    <div class="trust-heading">
+
+        <span>ONE PLACE FOR</span>
+
+        <strong>
+            YOUR COMPLETE HEALTH HISTORY
+        </strong>
+
+    </div>
+
+
+    <div class="trust-features">
+
+        <div>
+            <span>01</span>
+            Medical Records
+        </div>
+
+        <div>
+            <span>02</span>
+            Lab Reports
+        </div>
+
+        <div>
+            <span>03</span>
+            Prescriptions
+        </div>
+
+        <div>
+            <span>04</span>
+            Doctor Notes
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section class="features-section"
+         id="features">
+
+    <div class="section-heading">
+
+        <div class="section-tag">
+            FEATURES
+        </div>
+
+        <h2>
+            Everything your health
+            <span>needs.</span>
+        </h2>
+
+        <p>
+            MediVault transforms scattered medical information
+            into one organized, intelligent and accessible
+            health experience.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+
+        <div class="feature-card large-card">
+
+            <div class="feature-number">
+                01
+            </div>
+
+            <div class="feature-icon">
+                ▣
+            </div>
+
+            <h3>
+                Digital Medical Records
+            </h3>
+
+            <p>
+                Store your medical history, prescriptions,
+                diagnoses and documents in one organized
+                digital vault.
+            </p>
+
+            <a href="patient-login.html">
+                Explore records →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-number">
+                02
+            </div>
+
+            <div class="feature-icon">
+                ✦
+            </div>
+
+            <h3>
+                AI Health Insights
+            </h3>
+
+            <p>
+                Get intelligent summaries and insights
+                from your medical information.
+            </p>
+
+            <a href="patient-login.html">
+                Discover AI →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-number">
+                03
+            </div>
+
+            <div class="feature-icon">
+                ♡
+            </div>
+
+            <h3>
+                Doctor Connected
+            </h3>
+
+            <p>
+                Share relevant medical information with
+                authorized healthcare professionals.
+            </p>
+
+            <a href="./doctor-login.htm">
+                Connect doctors →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-number">
+                04
+            </div>
+
+            <div class="feature-icon">
+                ◷
+            </div>
+
+            <h3>
+                Medical Timeline
+            </h3>
+
+            <p>
+                View your health journey chronologically,
+                from old records to your latest visit.
+            </p>
+
+            <a href="patient-login.html">
+                View timeline →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-number">
+                05
+            </div>
+
+            <div class="feature-icon">
+                ◈
+            </div>
+
+            <h3>
+                Reports & Prescriptions
+            </h3>
+
+            <p>
+                Access laboratory reports, prescriptions
+                and treatment information whenever needed.
+            </p>
+
+            <a href="patient-login.html">
+                View reports →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-number">
+                06
+            </div>
+
+            <div class="feature-icon">
+                🔐
+            </div>
+
+            <h3>
+                Privacy First
+            </h3>
+
+            <p>
+                Your health information stays protected
+                with secure access and controlled sharing.
+            </p>
+
+            <a href="#security">
+                Learn about security →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section class="how-section"
+         id="how-it-works">
+
+    <div class="section-heading">
+
+        <div class="section-tag">
+            HOW IT WORKS
+        </div>
+
+        <h2>
+            Your health history,
+            <span>simplified.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <div>
+
+                <h3>
+                    Create your MediVault
+                </h3>
+
+                <p>
+                    Create a secure account and build
+                    your personal health profile.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <div>
+
+                <h3>
+                    Add your medical records
+                </h3>
+
+                <p>
+                    Upload reports, prescriptions,
+                    diagnoses and other medical documents.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <div>
+
+                <h3>
+                    Organize your health history
+                </h3>
+
+                <p>
+                    MediVault keeps your information
+                    organized into an easy-to-follow timeline.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                04
+            </div>
+
+            <div>
+
+                <h3>
+                    Connect with your doctor
+                </h3>
+
+                <p>
+                    Give authorized doctors access to the
+                    information they need for better care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SECURITY SECTION
+========================= -->
+
+<section class="security-section"
+         id="security">
+
+    <div class="security-content">
+
+        <div class="section-tag">
+            SECURITY
+        </div>
+
+        <h2>
+            Your health data
+            <span>belongs to you.</span>
+        </h2>
+
+        <p>
+            MediVault is designed around privacy and
+            controlled access. Your medical history should
+            be available when you need it — and only to
+            the people you choose.
+        </p>
+
+
+        <div class="security-points">
+
+            <div>
+                <strong>01</strong>
+                Controlled access
+            </div>
+
+            <div>
+                <strong>02</strong>
+                Secure medical records
+            </div>
+
+            <div>
+                <strong>03</strong>
+                Private health history
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="security-visual">
+
+        <div class="security-circle">
+
+            <div class="lock-icon">
+                🔒
+            </div>
+
+            <strong>
+                MEDIVAULT
+            </strong>
+
+            <span>
+                YOUR HEALTH. YOUR CONTROL.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <div class="section-tag">
+            START YOUR JOURNEY
+        </div>
+
+        <h2>
+            Your health story deserves
+            <span>one secure home.</span>
+        </h2>
+
+        <p>
+            Bring your medical history together
+            with MediVault.
+        </p>
+
+        <button class="primary-btn"
+                onclick="window.location.href='patient-login.html'">
+
+            Get Started
+
+            <span>→</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <span>+</span>
+            </div>
+
+            <div class="logo-text">
+
+                <h2>MediVault</h2>
+
+                <p>
+                    Medical Records. Reimagined.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="footer-description">
+
+            Your medical history, securely connected.
+
+        </p>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <div>
+
+            <h4>Product</h4>
+
+            <a href="#features">Features</a>
+
+            <a href="#how-it-works">How It Works</a>
+
+            <a href="#security">Security</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Account</h4>
+
+            <a href="patient-login.html">
+                Login
+            </a>
+
+            <a href="patient-login.html">
+                Create Account
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Support</h4>
+
+            <a href="#">
+                Help Center
+            </a>
+
+            <a href="#">
+                Contact
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 MediVault. All rights reserved.
+        </span>
+
+        <span>
+            Designed for better healthcare.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<style>
+/* Patient / Doctor login switch */
+.role-switch {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.role-option {
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 13px;
+    background: transparent;
+    color: #52606d;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.role-option.active {
+    background: #111827;
+    color: #ffffff;
+}
+
+.mobile-role-switch {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .role-switch {
+        display: none;
+    }
+
+    .mobile-role-switch {
+        display: flex;
+        position: absolute;
+        top: 76px;
+        right: 20px;
+        z-index: 1000;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+}
+</style>
+
+<script>
+function switchLoginRole(role) {
+    const patientButtons = [
+        document.getElementById('patientRoleBtn'),
+        document.getElementById('mobilePatientRoleBtn')
+    ];
+
+    const doctorButtons = [
+        document.getElementById('doctorRoleBtn'),
+        document.getElementById('mobileDoctorRoleBtn')
+    ];
+
+    const loginButton = document.getElementById('roleLoginBtn');
+
+    patientButtons.forEach(btn => {
+        if (btn) btn.classList.toggle('active', role === 'patient');
+    });
+
+    doctorButtons.forEach(btn => {
+        if (btn) btn.classList.toggle('active', role === 'doctor');
+    });
+
+    if (loginButton) {
+        loginButton.textContent = role === 'doctor'
+            ? 'Doctor Login'
+            : 'Patient Login';
+    }
+
+    // Store the selected role so it remains available to the login action.
+    window.selectedLoginRole = role;
+}
+
+function goToLogin() {
+    const role = window.selectedLoginRole || 'patient';
+
+    if (role === 'doctor') {
+        window.location.assign('./doctor-login.htm');
+        return;
+    }
+
+    window.location.assign('./patient-login.html');
+}
+
+window.selectedLoginRole = 'patient';
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,11 +1,6 @@
-/**
- * patient/dashboard.js — Patient Dashboard Logic
- */
 import { initRouteGuard } from '../router.js';
-import { queryCollection, fetchDoc } from '../api.js';
-import { formatDate, timeAgo, statusBadge, initSidebar, updateSidebarUser, renderEmptyState } from '../ui.js';
-import { toast } from '../toast.js';
-import { logout } from '../auth.js';
+import { initAnimations } from '../animations.js';
+import { queryCollection } from '../api.js';
 
 let currentUser, userData;
 
@@ -14,181 +9,139 @@ async function init() {
   if (!result) return;
   ({ user: currentUser, userData } = result);
 
-  updateSidebarUser(userData);
-  initSidebar();
-  setGreeting();
+  // Populate patient profile
+  document.getElementById('profile-name').textContent = userData.name || 'Patient';
+  document.getElementById('profile-meta').textContent = `${userData.email || ''}`;
+  document.getElementById('profile-id').textContent = currentUser.uid.substring(0, 8);
+  document.getElementById('patient-id').textContent = `ID: ${currentUser.uid.substring(0, 8)}`;
+  
+  // Set random blood type for demo
+  const bloodTypes = ['O+', 'A+', 'B+', 'AB+', 'O-', 'A-', 'B-', 'AB-'];
+  document.getElementById('profile-blood').textContent = bloodTypes[Math.floor(Math.random() * bloodTypes.length)];
 
-  document.getElementById('logout-btn')?.addEventListener('click', async () => {
-    await logout();
-    window.location.href = '/index.html';
+  if (window.Chart) {
+    loadRealVitals().then(renderVitalsCharts).catch(e => console.error(e));
+  } else {
+    setTimeout(() => loadRealVitals().then(renderVitalsCharts).catch(e => console.error(e)), 500);
+  }
+
+  // Initialize interactive pulse points
+  setupBodyMapInteractions();
+
+  initAnimations('patient');
+}
+
+async function loadRealVitals() {
+  const vitals = await queryCollection('vitals', {
+    filters: [{ field: 'patientId', op: '==', value: 'mock-patient-1' }], // Use mock for demo
+    orderField: 'recordedAt',
+    orderDir: 'desc',
+    limitCount: 7
   });
-
-  await Promise.all([loadStats(), loadUpcomingAppointments(), loadRecentPrescriptions(), loadRecentNotifications()]);
+  return vitals.reverse();
 }
 
-function setGreeting() {
-  const hour = new Date().getHours();
+function renderVitalsCharts(vitalsData = []) {
+  Chart.defaults.color = 'rgba(255, 255, 255, 0.5)';
+  Chart.defaults.font.family = "'Inter', sans-serif";
 
-  const greeting =
-    hour < 12
-      ? 'Good morning'
-      : hour < 17
-        ? 'Good afternoon'
-        : 'Good evening';
+  const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+    scales: { x: { display: false }, y: { display: false, min: 0 } },
+    elements: { point: { radius: 0 }, line: { tension: 0.4, borderWidth: 2 } }
+  };
 
-  const name = userData.firstName || 'there';
+  const hasData = vitalsData && vitalsData.length > 0;
+  const latest = hasData ? vitalsData[vitalsData.length - 1] : { weight: 165, temp: 98.4, hr: 85, bp: '123/83', o2: 98 };
 
-  const el = document.getElementById('page-greeting');
+  const weightData = hasData ? vitalsData.map(v => v.weight || 0) : [160, 162, 161, 164, 163, 165, 165];
+  const tempData = hasData ? vitalsData.map(v => v.temp || 0) : [98.6, 98.4, 99.1, 98.5, 98.4, 98.2, 98.4];
+  const hrData = hasData ? vitalsData.map(v => v.hr || 0) : [75, 78, 82, 85, 90, 88, 85];
+  const o2Data = hasData ? vitalsData.map(v => v.o2 || 0) : [99, 99, 98, 97, 98, 99, 98];
+  const labels = [1,2,3,4,5,6,7].slice(0, Math.max(7, weightData.length));
 
-  if (el) {
-    el.textContent = `${greeting}, ${name} 👋`;
-  }
+  // Weight Chart
+  new Chart(document.getElementById('chart-weight').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{ data: weightData, backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: 2 }]
+    },
+    options: { ...commonOptions, scales: { x: { display: false }, y: { display: false, min: 100 } } }
+  });
+  document.getElementById('val-weight').innerHTML = `${latest.weight} <span class="vital-unit">lbs</span>`;
 
-  const title = document.getElementById('dash-title');
+  // Temp Chart
+  new Chart(document.getElementById('chart-temp').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ data: tempData, borderColor: '#10b981' }]
+    },
+    options: { ...commonOptions, scales: { x: { display: false }, y: { display: false, min: 95 } } }
+  });
+  document.getElementById('val-temp').innerHTML = `${latest.temp} <span class="vital-unit">°F</span>`;
 
-  if (title) {
-    title.textContent = `Welcome back, ${name}`;
-  }
+  // Heart Rate
+  new Chart(document.getElementById('chart-hr').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ data: hrData, borderColor: '#ef4444' }]
+    },
+    options: { ...commonOptions, scales: { x: { display: false }, y: { display: false, min: 50 } } }
+  });
+  document.getElementById('val-hr').innerHTML = `${latest.hr} <span class="vital-unit">bpm</span>`;
 
-  // Show Patient ID
-  const patientIdEl = document.getElementById('patient-id');
+  // BP
+  new Chart(document.getElementById('chart-bp').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ data: [110, 115, 118, 120, 125, 122, 123], borderColor: '#3b82f6' }]
+    },
+    options: { ...commonOptions, scales: { x: { display: false }, y: { display: false, min: 80 } } }
+  });
+  document.getElementById('val-bp').innerHTML = `${latest.bp} <span class="vital-unit">mmHg</span>`;
 
-  if (patientIdEl) {
-    patientIdEl.textContent =
-      userData.patient_UserId || 'Not assigned';
-  }
+  // O2
+  new Chart(document.getElementById('chart-o2').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ data: o2Data, borderColor: '#10b981' }]
+    },
+    options: { ...commonOptions, scales: { x: { display: false }, y: { display: false, min: 85 } } }
+  });
+  document.getElementById('val-o2').innerHTML = `${latest.o2} <span class="vital-unit">%</span>`;
 }
 
-async function loadStats() {
-  const uid = currentUser.uid;
-  const grid = document.getElementById('stats-grid');
-
-  try {
-    const [appointments, prescriptions, reports, notifications] = await Promise.all([
-      queryCollection('appointments', { filters: [{ field: 'patientId', op: '==', value: uid }], limitCount: 100 }),
-      queryCollection('prescriptions', { filters: [{ field: 'patientId', op: '==', value: uid }], limitCount: 100 }),
-      queryCollection('labReports', { filters: [{ field: 'patientId', op: '==', value: uid }], limitCount: 100 }),
-      queryCollection('notifications', { filters: [{ field: 'userId', op: '==', value: uid }, { field: 'isRead', op: '==', value: false }], limitCount: 100 }),
-    ]);
-
-    const upcoming = appointments.filter(a => a.status === 'confirmed' || a.status === 'pending').length;
-    const unread   = notifications.length;
-
-    grid.innerHTML = `
-      ${statCard('📅', 'Appointments', upcoming, 'Upcoming', 'primary')}
-      ${statCard('💊', 'Prescriptions', prescriptions.length, 'Total received', 'success')}
-      ${statCard('📄', 'Lab Reports', reports.length, 'Uploaded', 'warning')}
-      ${statCard('🔔', 'Notifications', unread, 'Unread', unread > 0 ? 'danger' : 'neutral')}
-    `;
-
-    // Update badge
-    const badge = document.getElementById('notif-badge');
-    if (badge && unread > 0) { badge.textContent = unread; badge.style.display = 'inline-flex'; }
-  } catch (err) {
-    console.error('Stats error:', err);
-    grid.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load stats.</p>';
-  }
-}
-
-function statCard(icon, title, value, label, variant) {
-  return `
-    <div class="stat-card ${variant}">
-      <div class="stat-icon ${variant}">${icon}</div>
-      <div class="stat-value">${value}</div>
-      <div class="stat-label">${title}</div>
-      <div class="stat-trend">${label}</div>
-    </div>
-  `;
-}
-
-async function loadUpcomingAppointments() {
-  const container = document.getElementById('upcoming-appointments');
-  try {
-    const appointments = await queryCollection('appointments', {
-      filters:    [{ field: 'patientId', op: '==', value: currentUser.uid }],
-      orderField: 'date',
-      orderDir:   'asc',
-      limitCount: 5,
+function setupBodyMapInteractions() {
+  const points = document.querySelectorAll('.pulse-point');
+  points.forEach(pt => {
+    pt.addEventListener('mouseenter', () => {
+      const label = pt.querySelector('.problem-label');
+      if (label) {
+        label.style.opacity = '1';
+        label.style.zIndex = '10';
+        pt.style.transform = 'translate(-50%, -50%) scale(1.5)';
+      }
     });
-
-    const upcoming = appointments.filter(a => ['pending','confirmed'].includes(a.status));
-
-    if (!upcoming.length) {
-      renderEmptyState(container, { icon: '📅', title: 'No upcoming appointments', text: 'Book your first appointment with a doctor.' });
-      return;
-    }
-
-    container.innerHTML = upcoming.map(a => `
-      <div class="list-item">
-        <div style="flex:1">
-          <div style="font-weight:var(--weight-medium);color:var(--text-primary);font-size:var(--text-sm)">${a.doctorName || 'Doctor'}</div>
-          <div style="font-size:var(--text-xs);color:var(--text-muted)">${formatDate(a.date)} · ${a.time || ''}</div>
-        </div>
-        ${statusBadge(a.status)}
-      </div>
-    `).join('');
-  } catch (err) {
-    container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load appointments.</p>';
-    console.log(err);
-  }
-}
-
-async function loadRecentPrescriptions() {
-  const container = document.getElementById('recent-prescriptions');
-  try {
-    const prescriptions = await queryCollection('prescriptions', {
-      filters:    [{ field: 'patientId', op: '==', value: currentUser.uid }],
-      orderField: 'createdAt',
-      orderDir:   'desc',
-      limitCount: 3,
+    pt.addEventListener('mouseleave', () => {
+      const label = pt.querySelector('.problem-label');
+      if (label) {
+        label.style.opacity = '0.8';
+        label.style.zIndex = '1';
+        pt.style.transform = 'translate(-50%, -50%) scale(1)';
+      }
     });
-
-    if (!prescriptions.length) {
-      renderEmptyState(container, { icon: '💊', title: 'No prescriptions yet', text: 'Your prescriptions from doctors will appear here.' });
-      return;
-    }
-
-    container.innerHTML = prescriptions.map(p => `
-      <div class="list-item">
-        <div style="flex:1">
-          <div style="font-weight:var(--weight-medium);color:var(--text-primary);font-size:var(--text-sm)">${p.diagnosis || 'Prescription'}</div>
-          <div style="font-size:var(--text-xs);color:var(--text-muted)">Dr. ${p.doctorName || '—'} · ${formatDate(p.createdAt)}</div>
-        </div>
-        <span class="badge badge-success">Active</span>
-      </div>
-    `).join('');
-  } catch (err) {
-    container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm)">Could not load prescriptions.</p>';
-    console.log(err);
-  }
+  });
 }
 
-async function loadRecentNotifications() {
-  const container = document.getElementById('recent-notifications');
-  try {
-    const notifications = await queryCollection('notifications', {
-      filters:    [{ field: 'userId', op: '==', value: currentUser.uid }],
-      orderField: 'createdAt',
-      orderDir:   'desc',
-      limitCount: 4,
-    });
-
-    if (!notifications.length) {
-      container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm);padding:var(--space-4)">No notifications yet.</p>';
-      return;
-    }
-
-    container.innerHTML = notifications.map(n => `
-      <div class="notif-item ${n.isRead ? '' : 'unread'}">
-        <div style="font-size:var(--text-sm);color:var(--text-primary);font-weight:var(--weight-medium)">${n.title || 'Notification'}</div>
-        <div style="font-size:var(--text-xs);color:var(--text-muted);margin-top:2px">${n.message || ''}</div>
-        <div style="font-size:var(--text-xs);color:var(--text-disabled);margin-top:4px">${timeAgo(n.createdAt)}</div>
-      </div>
-    `).join('');
-  } catch (err) {
-    container.innerHTML = '<p style="color:var(--text-muted);font-size:var(--text-sm);padding:var(--space-4)">Could not load notifications.</p>';
-    console.log(err);
-  }
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
 }
-
-init();

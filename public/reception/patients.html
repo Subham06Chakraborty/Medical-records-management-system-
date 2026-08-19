@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients — Reception — MediVault</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link">🗂️ <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Front Desk</span>
+      <a href="appointments.html" class="sidebar-link">📅 <span class="link-text">Appointments</span></a>
+      <a href="patients.html" class="sidebar-link active">🧑‍🤝‍🧑 <span class="link-text">Patient Registration</span></a>
+      <a href="queue.html" class="sidebar-link">🔢 <span class="link-text">Live Queue</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">R</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Reception</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Patient Registration</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <div><h1 id="dash-title">Patients</h1><p id="dash-subtitle">Register and manage patients</p></div>
+      <button class="btn btn-primary" id="new-patient-btn">➕ Register Patient</button>
+    </div>
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th>Status</th></tr></thead>
+          <tbody id="patients-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Register Modal -->
+<div class="modal" id="patient-modal">
+  <div class="modal-content animate-scale">
+    <div class="modal-header"><h3>Register Patient</h3><button class="btn-icon" data-close-modal>×</button></div>
+    <div class="modal-body">
+      <form id="patient-form">
+        <div class="form-group"><label>Full Name</label><input type="text" name="name" class="form-input" required></div>
+        <div class="form-group"><label>Phone</label><input type="text" name="phone" class="form-input" required></div>
+        <div class="form-group"><label>Gender</label>
+          <select name="gender" class="form-input" required><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" data-close-modal>Cancel</button><button class="btn btn-primary" id="save-patient-btn">Save Patient</button></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script type="module" src="../js/reception/patients.js"></script>
+</body>
+</html>

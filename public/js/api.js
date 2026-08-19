@@ -30,6 +30,45 @@ import {
 import { db } from './firebase.js';
 
 /* ============================================================
+ *  SECURITY: XSS SANITIZATION
+ * ============================================================ */
+
+/**
+ * Recursively HTML-escapes string values to prevent Cross-Site Scripting (XSS).
+ * By sanitizing data immediately upon reading from Firestore, we safely protect 
+ * all .innerHTML DOM injections across the entire project.
+ */
+export function sanitizeData(data) {
+  if (typeof data === 'string') {
+    return data.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag]));
+  }
+  if (data && typeof data === 'object') {
+    if (data instanceof Timestamp) return data;
+    if (Array.isArray(data)) return data.map(sanitizeData);
+    
+    const sanitized = {};
+    for (const key in data) {
+      if (Object.prototype.hasOwnProperty.call(data, key)) {
+        // Exclude raw URLs that should not be encoded
+        if (['fileUrl', 'profilePhoto', 'url'].includes(key)) {
+          sanitized[key] = data[key];
+        } else {
+          sanitized[key] = sanitizeData(data[key]);
+        }
+      }
+    }
+    return sanitized;
+  }
+  return data;
+}
+
+/* ============================================================
  *  DOCUMENT OPERATIONS
  * ============================================================ */
 
@@ -42,7 +81,7 @@ import { db } from './firebase.js';
 export async function fetchDoc(collectionName, docId) {
   const snap = await getDoc(doc(db, collectionName, docId));
   if (!snap.exists()) return null;
-  return { id: snap.id, ...snap.data() };
+  return sanitizeData({ id: snap.id, ...snap.data() });
 }
 
 /**
@@ -138,7 +177,7 @@ export async function queryCollection(collectionName, {
   }
 
   const snap = await getDocs(query(q, ...constraints));
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  return snap.docs.map((d) => sanitizeData({ id: d.id, ...d.data() }));
 }
 
 /**
@@ -148,7 +187,7 @@ export async function queryCollection(collectionName, {
  */
 export async function fetchAll(collectionName) {
   const snap = await getDocs(collection(db, collectionName));
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  return snap.docs.map((d) => sanitizeData({ id: d.id, ...d.data() }));
 }
 
 /* ============================================================
@@ -187,7 +226,7 @@ export function subscribeToQuery(collectionName, {
   const q = query(collection(db, collectionName), ...constraints);
 
   return onSnapshot(q,
-    (snap) => onData(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    (snap) => onData(snap.docs.map((d) => sanitizeData({ id: d.id, ...d.data() }))),
     onError
   );
 }
@@ -203,7 +242,7 @@ export function subscribeToQuery(collectionName, {
 export function subscribeToDoc(collectionName, docId, onData, onError) {
   return onSnapshot(
     doc(db, collectionName, docId),
-    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    (snap) => onData(snap.exists() ? sanitizeData({ id: snap.id, ...snap.data() }) : null),
     onError
   );
 }

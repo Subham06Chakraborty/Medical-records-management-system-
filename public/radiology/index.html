@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radiology Dashboard — MediVault</title>
+  <meta name="description" content="MediVault Radiology Portal — Manage imaging requests, upload scans and radiology reports.">
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <nav class="sidebar" id="app-sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">M</div><span class="sidebar-brand">MediVault</span></div>
+    <div class="sidebar-nav">
+      <span class="sidebar-section-label">Overview</span>
+      <a href="index.html" class="sidebar-link active">🩻 <span class="link-text">Dashboard</span></a>
+      <span class="sidebar-section-label">Imaging</span>
+      <a href="requests.html" class="sidebar-link">📥 <span class="link-text">Scan Requests</span></a>
+      <a href="scans.html" class="sidebar-link">🖼️ <span class="link-text">Upload Scans</span></a>
+      <a href="history.html" class="sidebar-link">📂 <span class="link-text">Patient History</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-avatar">R</div>
+        <div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebar-username">Loading…</div><div class="sidebar-user-role">Radiology</div></div>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <header class="navbar">
+    <button class="navbar-toggle btn-icon" id="sidebar-toggle" aria-label="Toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <span class="navbar-title">Radiology Dashboard</span>
+    <div class="navbar-actions"><button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button></div>
+  </header>
+  <main class="main-content">
+    <div class="page-header"><h1 id="dash-title">Radiology Dashboard</h1><p id="dash-subtitle">Imaging requests & scan reports</p></div>
+    <div class="grid-stats" id="stats-grid">
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+      <div class="stat-card"><div class="skeleton skeleton-avatar" style="width:44px;height:44px;border-radius:var(--radius-md);margin-bottom:12px"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text" style="width:40%"></div></div>
+    </div>
+    <div class="grid-2" style="align-items:start; grid-template-columns: 2fr 1fr;">
+      
+      <!-- Main Chart Area -->
+      <div class="card" style="grid-column: 1 / -1;">
+        <div class="card-header">
+          <div class="card-title">Anomalies Detected Over Time <span style="font-size: 0.8em; color: var(--text-muted);">ⓘ</span></div>
+          <div style="display: flex; gap: var(--space-4); font-size: var(--text-xs);">
+            <span style="color: #ef4444;">● Critical Anomalies</span>
+            <span style="color: #3b82f6;">● Total Detected Anomalies</span>
+          </div>
+        </div>
+        <div style="height: 300px; width: 100%; position: relative;">
+          <canvas id="anomaliesChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Secondary Charts Area -->
+      <div class="card" style="grid-column: 1;">
+        <div class="card-header">
+          <div class="card-title">Pending Reviews Over Time <span style="font-size: 0.8em; color: var(--text-muted);">ⓘ</span></div>
+          <div style="display: flex; gap: var(--space-2);">
+            <button class="btn btn-ghost btn-sm" style="font-size: 0.7em;">12 months</button>
+            <button class="btn btn-ghost btn-sm" style="font-size: 0.7em;">30 days</button>
+            <button class="btn btn-ghost btn-sm" style="font-size: 0.7em;">7 days</button>
+          </div>
+        </div>
+        <div style="height: 250px; width: 100%; position: relative;">
+          <canvas id="pendingReviewsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card" style="grid-column: 2;">
+        <div class="card-header">
+          <div class="card-title">Department AI Usage</div>
+          <button class="btn btn-ghost btn-sm">⋮</button>
+        </div>
+        <div style="height: 200px; width: 100%; position: relative; display: flex; align-items: center; justify-content: center;">
+          <canvas id="aiUsageChart"></canvas>
+        </div>
+        <div style="text-align: center; margin-top: var(--space-4);">
+          <p style="font-size: var(--text-xs); color: var(--text-muted);">AI Usage is up <span style="color: #10b981;">+15%</span> compared to last month</p>
+          <button class="btn btn-outline btn-sm" style="margin-top: var(--space-3); width: 100%;">View AI Trends</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="../js/radiology/dashboard.js"></script>
+</body>
+</html>
