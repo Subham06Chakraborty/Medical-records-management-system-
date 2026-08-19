@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * lab/dashboard.js — Laboratory Dashboard Logic
  */
@@ -44,3 +45,6 @@ loadStats();
 loadPendingTests();
 document.getElementById('results-due').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No results due today.</p>';
 document.getElementById('recent-reports').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No recent reports.</p>';
+
+// Initialize animations & role theme
+initAnimations('lab');

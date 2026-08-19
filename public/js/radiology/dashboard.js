@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * radiology/dashboard.js — Radiology Dashboard Logic
  */
@@ -44,3 +45,6 @@ loadStats();
 loadPendingScans();
 document.getElementById('scan-queue').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No scans in today\'s queue.</p>';
 document.getElementById('recent-scans').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No recent reports.</p>';
+
+// Initialize animations & role theme
+initAnimations('radiology');

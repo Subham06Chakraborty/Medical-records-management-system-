@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * nurse/dashboard.js — Nurse Dashboard Logic
  */
@@ -45,3 +46,6 @@ loadStats();
 loadPatients();
 document.getElementById('pending-tasks').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No pending tasks.</p>';
 document.getElementById('recent-vitals').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No vitals recorded yet.</p>';
+
+// Initialize animations & role theme
+initAnimations('nurse');

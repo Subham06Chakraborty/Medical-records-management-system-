@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * reception/dashboard.js — Reception Dashboard Logic
  */
@@ -59,3 +60,6 @@ loadStats();
 loadAppointments();
 loadQueue();
 document.getElementById('walkins').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No walk-ins recorded today.</p>';
+
+// Initialize animations & role theme
+initAnimations('reception');

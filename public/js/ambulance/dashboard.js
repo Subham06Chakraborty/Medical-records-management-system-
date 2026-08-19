@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * ambulance/dashboard.js — Ambulance Dashboard Logic
  */
@@ -44,3 +45,6 @@ loadStats();
 loadActiveCalls();
 document.getElementById('unit-status').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">Unit tracking coming soon.</p>';
 document.getElementById('recent-incidents').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No recent incidents.</p>';
+
+// Initialize animations & role theme
+initAnimations('ambulance');

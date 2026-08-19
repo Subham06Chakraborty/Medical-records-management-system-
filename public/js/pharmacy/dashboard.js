@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * pharmacy/dashboard.js — Pharmacy Dashboard Logic
  */
@@ -48,3 +49,6 @@ loadStats();
 loadPendingRx();
 document.getElementById('low-stock').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">Inventory data loading…</p>';
 document.getElementById('recent-dispensed').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No recent dispensing records.</p>';
+
+// Initialize animations & role theme
+initAnimations('pharmacy');

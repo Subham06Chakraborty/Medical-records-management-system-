@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * billing/dashboard.js — Billing Dashboard Logic
  */
@@ -45,3 +46,6 @@ loadStats();
 loadPendingBills();
 document.getElementById('recent-payments').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No recent payments.</p>';
 document.getElementById('insurance-claims').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">No active claims.</p>';
+
+// Initialize animations & role theme
+initAnimations('billing');

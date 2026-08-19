@@ -1,3 +1,4 @@
+import { initAnimations } from '../animations.js';
 /**
  * admin/dashboard.js — Admin Dashboard Logic
  */
@@ -74,3 +75,6 @@ loadStats();
 loadStaff();
 document.getElementById('dept-list').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">Department data coming soon.</p>';
 document.getElementById('bed-status').innerHTML = '<p class="text-muted" style="padding:var(--space-4)">Bed occupancy data coming soon.</p>';
+
+// Initialize animations & role theme
+initAnimations('admin');
