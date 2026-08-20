@@ -15,7 +15,7 @@ import { onAuthChange, getCurrentUserData } from './auth.js';
 import { runSeeder } from './seeder.js';
 
 // Auto-run seeder on app load (it checks if DB is already seeded internally)
-runSeeder().catch(console.error);
+// runSeeder().catch(console.error);
 
 /* ── Route constants (absolute paths as served by Firebase Hosting) */
 export const ROUTES = {
