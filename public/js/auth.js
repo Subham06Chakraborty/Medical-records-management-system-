@@ -390,7 +390,10 @@ export function getAuthErrorMessage(error) {
     'auth/network-request-failed':  'Network error. Check your connection.',
     'auth/email-not-verified':      'Please verify your email first.',
     'auth/user-disabled':           'This account has been disabled.',
+    'auth/invalid-login-credentials': 'Invalid email or password.',
+    'not-found':                    'User profile not found.',
   };
   // Prevent information leakage: never return raw error.message in production
-  return map[error.code] || 'An unexpected error occurred. Please try again later.';
+  // For debugging, we are showing the error code if unmapped.
+  return map[error.code] || `An unexpected error occurred (${error.code || error.message}). Please try again later.`;
 }
